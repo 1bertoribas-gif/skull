@@ -1,0 +1,3381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#160906" />
+  <title>SKULL — Edição Día de los Muertos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cinzel Decorative"', 'serif'],
+            serif: ['"Fraunces"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+  <style>
+    :root {
+      --gold: #e6b84c;
+      --gold-bright: #ffd97d;
+      --gold-dark: #8a6219;
+      --wood-light: #472213;
+      --wood-mid: #28110a;
+      --wood-deep: #110504;
+      --crimson: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      background-color: #110504;
+      color: #fdf6e7;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    /* Superfície tátil da mesa de cantina com madeira e vinheta quente */
+    .cantina-table {
+      background-color: #1a0a06;
+      background-image:
+        radial-gradient(ellipse 80% 65% at 50% 42%, rgba(255, 166, 77, 0.16) 0%, rgba(168, 72, 24, 0.08) 42%, rgba(8, 2, 2, 0.86) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035 0.22' numOctaves='3' seed='11'/%3E%3CfeColorMatrix type='matrix' values='0.35 0 0 0 0.14  0.18 0 0 0 0.06  0.08 0 0 0 0.03  0 0 0 0.28 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3Cpath d='M0 24 Q110 28 220 22 M0 68 Q110 62 220 70 M0 116 Q110 122 220 114 M0 164 Q110 158 220 166 M0 202 Q110 208 220 200' stroke='%23000000' stroke-opacity='0.22' stroke-width='1.1' fill='none'/%3E%3C/svg%3E"),
+        radial-gradient(circle at 50% 44%, #4f2515 0%, #2b120a 58%, #120604 100%);
+      background-size: cover, 220px 220px, cover;
+    }
+
+    /* Moldura ornamental da mesa */
+    .gold-panel {
+      background: linear-gradient(165deg, rgba(46, 21, 14, 0.94) 0%, rgba(24, 10, 7, 0.96) 100%);
+      border: 1.5px solid rgba(230, 184, 76, 0.42);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 224, 148, 0.2),
+        inset 0 0 24px rgba(138, 98, 25, 0.12);
+    }
+
+    .gold-btn {
+      background: linear-gradient(180deg, #f3c969 0%, #c98f2b 58%, #986515 100%);
+      color: #1e0b05;
+      border: 1px solid #ffe49c;
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -2px 0 rgba(88, 48, 6, 0.55);
+      transition: transform 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
+    }
+    .gold-btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+      filter: brightness(0.95);
+    }
+    .gold-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    .wood-btn {
+      background: linear-gradient(180deg, #3c1c12 0%, #240f09 100%);
+      color: #f8e6c2;
+      border: 1px solid rgba(230, 184, 76, 0.45);
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 225, 160, 0.15);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .wood-btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+    }
+    .wood-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .crimson-btn {
+      background: linear-gradient(180deg, #c7322c 0%, #8f1814 65%, #660d0b 100%);
+      color: #fff3e0;
+      border: 1px solid rgba(255, 186, 146, 0.45);
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 210, 190, 0.35);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .crimson-btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+    }
+    .crimson-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Sensação física de bolacha/disco */
+    .disc-physical {
+      border-radius: 9999px;
+      box-shadow:
+        0 6px 12px rgba(0, 0, 0, 0.68),
+        0 2px 3px rgba(0, 0, 0, 0.75),
+        inset 0 1.5px 1px rgba(255, 232, 175, 0.32),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Empilhamento visível com deslocamento */
+    .disc-stack-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      border-radius: 9999px;
+      pointer-events: none;
+    }
+
+    /* Animação 3D real ao revelar */
+    .flip-scene {
+      perspective: 900px;
+    }
+    .flip-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1.12, 0.36, 1);
+    }
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 9999px;
+    }
+    .flip-front {
+      transform: rotateY(180deg);
+    }
+
+    /* Clímax visual: Screen shake & flashes */
+    @keyframes screenShake {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      15% { transform: translate3d(-7px, 4px, 0) rotate(-0.8deg); }
+      30% { transform: translate3d(7px, -5px, 0) rotate(0.8deg); }
+      45% { transform: translate3d(-6px, -3px, 0) rotate(-0.5deg); }
+      60% { transform: translate3d(5px, 4px, 0) rotate(0.5deg); }
+      75% { transform: translate3d(-3px, 2px, 0) rotate(-0.3deg); }
+    }
+    .animate-shake {
+      animation: screenShake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes crimsonFlashAnim {
+      0% { opacity: 0; }
+      18% { opacity: 0.55; }
+      100% { opacity: 0; }
+    }
+    .crimson-flash {
+      animation: crimsonFlashAnim 0.9s ease-out forwards;
+      background: radial-gradient(circle at center, rgba(220, 38, 38, 0.25) 0%, rgba(153, 27, 27, 0.85) 100%);
+    }
+
+    @keyframes goldenFlashAnim {
+      0% { opacity: 0; transform: scale(0.75); }
+      25% { opacity: 0.75; transform: scale(1.05); }
+      100% { opacity: 0; transform: scale(1.35); }
+    }
+    .golden-burst {
+      animation: goldenFlashAnim 0.95s ease-out forwards;
+      background: radial-gradient(circle at center, rgba(255, 226, 130, 0.55) 0%, rgba(234, 179, 8, 0.18) 45%, transparent 72%);
+    }
+
+    @keyframes particleFly {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.6) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(180deg); }
+    }
+    .flower-particle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50% 0 50% 50%;
+      animation: particleFly 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatReaction {
+      0% { opacity: 0; transform: translateY(10px) scale(0.6); }
+      18% { opacity: 1; transform: translateY(-6px) scale(1.15); }
+      80% { opacity: 1; transform: translateY(-38px) scale(1); }
+      100% { opacity: 0; transform: translateY(-56px) scale(0.85); }
+    }
+    .animate-reaction {
+      animation: floatReaction 2.1s ease-out forwards;
+    }
+
+    @keyframes pulseGoldRing {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(255, 217, 125, 0.65), 0 0 18px rgba(230, 184, 76, 0.35); }
+      50% { box-shadow: 0 0 0 4px rgba(255, 217, 125, 0.95), 0 0 28px rgba(255, 200, 70, 0.65); }
+    }
+    .active-turn-ring {
+      animation: pulseGoldRing 1.8s ease-in-out infinite;
+    }
+
+    /* Scrollbar discreta para modais e lobby */
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(230, 184, 76, 0.4);
+      border-radius: 999px;
+    }
+
+    .safe-top {
+      padding-top: max(0.5rem, env(safe-area-inset-top));
+    }
+    .safe-bottom {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="cantina-table antialiased">
+  <!-- App Root -->
+  <div id="app" class="relative w-full h-[100dvh] overflow-hidden flex flex-col"></div>
+
+  <!-- Clímax Overlays -->
+  <div id="fx-overlay" class="pointer-events-none fixed inset-0 z-50 overflow-hidden"></div>
+
+  <!-- Modal Container -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-root" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-[60] flex flex-col items-center gap-2 w-[90%] max-w-sm"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =========================================================================
+      // 1. CONSTANTES, TRIBOS E CONFIGURAÇÃO
+      // =========================================================================
+      const STORAGE_KEYS = {
+        PLAYER_ID: 'skull_player_id',
+        NICKNAME: 'skull_nickname',
+        TRIBE: 'skull_tribe',
+        MUTED: 'skull_muted'
+      };
+
+      const ROOM_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // Sem O/0/I/1
+      const PEER_PREFIX = 'skull-cantina-v1-';
+
+      const PEER_CONFIG = {
+        debug: 0,
+        config: {
+          iceServers: [
+            { urls: 'stun:stun.l.google.com:19302' },
+            { urls: 'stun:stun1.l.google.com:19302' },
+            { urls: 'stun:stun2.l.google.com:19302' },
+            { urls: 'stun:stun3.l.google.com:19302' },
+            { urls: 'stun:stun4.l.google.com:19302' },
+            { urls: 'stun:global.stun.twilio.com:3478' }
+          ]
+        }
+      };
+
+      const TRIBES = [
+        {
+          id: 'cempasuchil',
+          name: 'Sol de Cempasúchil',
+          short: 'Cempasúchil',
+          primary: '#f59e0b',
+          dark: '#5c2805',
+          mid: '#9a4409',
+          light: '#fde68a',
+          accent: '#fbbf24',
+          petalA: '#f59e0b',
+          petalB: '#ea580c',
+          pattern: 'sunburst'
+        },
+        {
+          id: 'carmesim',
+          name: 'Rosa Carmesim',
+          short: 'Carmesim',
+          primary: '#e11d48',
+          dark: '#4c0719',
+          mid: '#881337',
+          light: '#fecdd3',
+          accent: '#fb7185',
+          petalA: '#e11d48',
+          petalB: '#9f1239',
+          pattern: 'stained'
+        },
+        {
+          id: 'turquesa',
+          name: 'Turquesa Maia',
+          short: 'Turquesa',
+          primary: '#14b8a6',
+          dark: '#06332f',
+          mid: '#0f766e',
+          light: '#99f6e4',
+          accent: '#2dd4bf',
+          petalA: '#14b8a6',
+          petalB: '#0d9488',
+          pattern: 'maya'
+        },
+        {
+          id: 'ametista',
+          name: 'Ametista Mística',
+          short: 'Ametista',
+          primary: '#9333ea',
+          dark: '#2e0b4f',
+          mid: '#6b21a8',
+          light: '#e9d5ff',
+          accent: '#c084fc',
+          petalA: '#a855f7',
+          petalB: '#7e22ce',
+          pattern: 'celestial'
+        },
+        {
+          id: 'esmeralda',
+          name: 'Esmeralda Selva',
+          short: 'Esmeralda',
+          primary: '#10b981',
+          dark: '#052e20',
+          mid: '#047857',
+          light: '#a7f3d0',
+          accent: '#34d399',
+          petalA: '#10b981',
+          petalB: '#059669',
+          pattern: 'botanical'
+        },
+        {
+          id: 'cobalto',
+          name: 'Cobalto Talavera',
+          short: 'Talavera',
+          primary: '#2563eb',
+          dark: '#0b1e4d',
+          mid: '#1d4ed8',
+          light: '#bfdbfe',
+          accent: '#60a5fa',
+          petalA: '#3b82f6',
+          petalB: '#1e40af',
+          pattern: 'talavera'
+        }
+      ];
+
+      const BOT_NAMES = [
+        'Catrina Sol', 'Don Diego', 'Mariposa', 'El Mariachi',
+        'Frida Luz', 'Mateo Cruz', 'Xóchitl', 'Calaca Azul'
+      ];
+
+      const REACTIONS = ['🌹', '💀', '🔥', '😮', '👏', '😈'];
+
+      function getTribe(tribeId) {
+        return TRIBES.find(t => t.id === tribeId) || TRIBES[0];
+      }
+
+      let svgSeq = 0;
+      function nextUid(prefix = 's') {
+        svgSeq += 1;
+        return `${prefix}_${svgSeq}`;
+      }
+
+      // =========================================================================
+      // 2. GERADORES SVG MULTICAMADAS (ARTE AUTORAL — ZERO EMOJI COMO PEÇA)
+      // =========================================================================
+      function getTribePatternMarkup(tribe, uid) {
+        const c1 = tribe.accent;
+        const c2 = tribe.light;
+        switch (tribe.pattern) {
+          case 'sunburst': {
+            let rays = '';
+            for (let i = 0; i < 12; i++) {
+              const a = i * 30;
+              rays += `<path d="M50,50 L46,16 L50,11 L54,16 Z" fill="${i % 2 === 0 ? c1 : '#ffd97d'}" opacity="0.82" transform="rotate(${a} 50 50)"/>`;
+            }
+            return `
+              <g>
+                ${rays}
+                <circle cx="50" cy="50" r="17" fill="${tribe.dark}" stroke="#ffd97d" stroke-width="1.6"/>
+                <circle cx="50" cy="50" r="11" fill="${tribe.primary}" opacity="0.85"/>
+                <circle cx="50" cy="50" r="5" fill="#fff3c4"/>
+              </g>
+            `;
+          }
+          case 'stained': {
+            let petals = '';
+            for (let i = 0; i < 8; i++) {
+              const a = i * 45;
+              petals += `<path d="M50,50 C42,36 42,22 50,14 C58,22 58,36 50,50 Z" fill="${i % 2 === 0 ? c1 : c2}" fill-opacity="0.72" stroke="#ffd97d" stroke-width="0.9" transform="rotate(${a} 50 50)"/>`;
+            }
+            return `
+              <g>
+                ${petals}
+                <circle cx="50" cy="50" r="12" fill="${tribe.dark}" stroke="#ffd97d" stroke-width="1.5"/>
+                <polygon points="50,41 55,50 50,59 45,50" fill="#ffd97d"/>
+              </g>
+            `;
+          }
+          case 'maya': {
+            let blocks = '';
+            for (let i = 0; i < 4; i++) {
+              blocks += `
+                <g transform="rotate(${i * 90} 50 50)">
+                  <path d="M35,20 H65 V27 H42 V34 H58 V39 H35 Z" fill="${c1}" opacity="0.85"/>
+                  <rect x="46" y="13" width="8" height="4" rx="1" fill="#ffd97d"/>
+                </g>
+              `;
+            }
+            return `
+              <g>
+                <rect x="27" y="27" width="46" height="46" rx="6" transform="rotate(45 50 50)" fill="none" stroke="${c2}" stroke-width="1.2" opacity="0.5"/>
+                ${blocks}
+                <rect x="40" y="40" width="20" height="20" transform="rotate(45 50 50)" fill="${tribe.dark}" stroke="#ffd97d" stroke-width="1.5"/>
+                <circle cx="50" cy="50" r="5" fill="${c2}"/>
+              </g>
+            `;
+          }
+          case 'celestial': {
+            let stars = '';
+            for (let i = 0; i < 8; i++) {
+              const a = i * 45;
+              stars += `<circle cx="50" cy="18" r="2.2" fill="#ffd97d" transform="rotate(${a} 50 50)"/>`;
+            }
+            return `
+              <g>
+                ${stars}
+                <polygon points="50,18 57,41 80,50 57,59 50,82 43,59 20,50 43,41" fill="${c1}" fill-opacity="0.72" stroke="#ffd97d" stroke-width="1"/>
+                <polygon points="50,24 55,45 76,50 55,55 50,76 45,55 24,50 45,45" fill="${c2}" fill-opacity="0.5" transform="rotate(45 50 50)"/>
+                <circle cx="50" cy="50" r="10" fill="${tribe.dark}" stroke="#ffd97d" stroke-width="1.5"/>
+                <path d="M52,43 A7,7 0 1,0 52,57 A5.2,5.2 0 1,1 52,43 Z" fill="#ffd97d"/>
+              </g>
+            `;
+          }
+          case 'botanical': {
+            let leaves = '';
+            for (let i = 0; i < 6; i++) {
+              const a = i * 60;
+              leaves += `<path d="M50,50 Q62,33 50,15 Q38,33 50,50 Z" fill="${c1}" fill-opacity="0.78" stroke="#ffd97d" stroke-width="0.9" transform="rotate(${a} 50 50)"/>`;
+            }
+            return `
+              <g>
+                <circle cx="50" cy="50" r="32" fill="none" stroke="${c2}" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
+                ${leaves}
+                <circle cx="50" cy="50" r="11" fill="${tribe.dark}" stroke="#ffd97d" stroke-width="1.5"/>
+                <circle cx="50" cy="50" r="5" fill="${c2}"/>
+              </g>
+            `;
+          }
+          case 'talavera':
+          default: {
+            let arches = '';
+            for (let i = 0; i < 8; i++) {
+              const a = i * 45;
+              arches += `<path d="M43,21 Q50,10 57,21 L53,35 L47,35 Z" fill="${i % 2 === 0 ? c1 : '#f59e0b'}" opacity="0.82" stroke="#fff3c4" stroke-width="0.7" transform="rotate(${a} 50 50)"/>`;
+            }
+            return `
+              <g>
+                ${arches}
+                <circle cx="50" cy="50" r="15" fill="${tribe.dark}" stroke="#ffd97d" stroke-width="1.5"/>
+                <polygon points="50,39 54,46 61,50 54,54 50,61 46,54 39,50 46,46" fill="#ffd97d"/>
+                <circle cx="50" cy="50" r="3.2" fill="${tribe.primary}"/>
+              </g>
+            `;
+          }
+        }
+      }
+
+      function svgDiscBack(tribeId, customUid) {
+        const t = getTribe(tribeId);
+        const uid = customUid || nextUid('back');
+        return `
+          <svg viewBox="0 0 100 100" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="${uid}_bg" cx="42%" cy="36%" r="68%">
+                <stop offset="0%" stop-color="${t.mid}"/>
+                <stop offset="65%" stop-color="${t.dark}"/>
+                <stop offset="100%" stop-color="#140705"/>
+              </radialGradient>
+              <linearGradient id="${uid}_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffe7a3"/>
+                <stop offset="45%" stop-color="#d49b35"/>
+                <stop offset="100%" stop-color="#7c5212"/>
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="48.5" fill="url(#${uid}_rim)"/>
+            <circle cx="50" cy="50" r="45.2" fill="url(#${uid}_bg)" stroke="#3d1c0c" stroke-width="1.2"/>
+            <circle cx="50" cy="50" r="41.5" fill="none" stroke="url(#${uid}_rim)" stroke-width="1.4"/>
+            <circle cx="50" cy="50" r="37.5" fill="none" stroke="#ffd97d" stroke-width="1" stroke-dasharray="2.2 3.2" opacity="0.8"/>
+            ${getTribePatternMarkup(t, uid)}
+            <circle cx="50" cy="50" r="45.2" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="0.8"/>
+          </svg>
+        `;
+      }
+
+      function svgDiscFlower(tribeId, customUid) {
+        const t = getTribe(tribeId);
+        const uid = customUid || nextUid('flw');
+        let outerPetals = '';
+        for (let i = 0; i < 8; i++) {
+          const a = i * 45;
+          outerPetals += `<path d="M50,50 C37,35 37,16 50,12 C63,16 63,35 50,50 Z" fill="url(#${uid}_p1)" stroke="#fde68a" stroke-width="0.8" transform="rotate(${a} 50 50)"/>`;
+        }
+        let innerPetals = '';
+        for (let i = 0; i < 8; i++) {
+          const a = i * 45 + 22.5;
+          innerPetals += `<path d="M50,50 C42,38 42,24 50,20 C58,24 58,38 50,50 Z" fill="url(#${uid}_p2)" stroke="#fff7ed" stroke-width="0.65" transform="rotate(${a} 50 50)"/>`;
+        }
+        let stamens = '';
+        for (let i = 0; i < 12; i++) {
+          const a = i * 30;
+          stamens += `<circle cx="50" cy="37" r="1.4" fill="#fffbeb" transform="rotate(${a} 50 50)"/>`;
+        }
+        return `
+          <svg viewBox="0 0 100 100" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="${uid}_bg" cx="45%" cy="38%" r="66%">
+                <stop offset="0%" stop-color="#3c1b10"/>
+                <stop offset="65%" stop-color="${t.dark}"/>
+                <stop offset="100%" stop-color="#140705"/>
+              </radialGradient>
+              <linearGradient id="${uid}_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff0b8"/>
+                <stop offset="50%" stop-color="#dfa43a"/>
+                <stop offset="100%" stop-color="#875810"/>
+              </linearGradient>
+              <linearGradient id="${uid}_p1" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="${t.light}"/>
+                <stop offset="48%" stop-color="${t.petalA}"/>
+                <stop offset="100%" stop-color="${t.petalB}"/>
+              </linearGradient>
+              <linearGradient id="${uid}_p2" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="#fff7ed"/>
+                <stop offset="45%" stop-color="${t.accent}"/>
+                <stop offset="100%" stop-color="${t.petalA}"/>
+              </linearGradient>
+              <radialGradient id="${uid}_core" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="60%" stop-color="#d97706"/>
+                <stop offset="100%" stop-color="#78350f"/>
+              </radialGradient>
+            </defs>
+            <circle cx="50" cy="50" r="48.5" fill="url(#${uid}_rim)"/>
+            <circle cx="50" cy="50" r="45.2" fill="url(#${uid}_bg)"/>
+            <circle cx="50" cy="50" r="41.5" fill="none" stroke="url(#${uid}_rim)" stroke-width="1.3"/>
+            <circle cx="50" cy="50" r="38" fill="none" stroke="${t.light}" stroke-width="0.7" stroke-dasharray="1.8 3.2" opacity="0.65"/>
+            <g>
+              ${outerPetals}
+              ${innerPetals}
+              <circle cx="50" cy="50" r="11.5" fill="url(#${uid}_core)" stroke="#fef3c7" stroke-width="1.1"/>
+              ${stamens}
+              <circle cx="50" cy="50" r="4.8" fill="#451a03" stroke="#fde68a" stroke-width="0.9"/>
+            </g>
+          </svg>
+        `;
+      }
+
+      function svgDiscSkull(tribeId, customUid) {
+        const t = getTribe(tribeId);
+        const uid = customUid || nextUid('skl');
+        let eyePetalsL = '';
+        let eyePetalsR = '';
+        for (let i = 0; i < 8; i++) {
+          const a = i * 45;
+          eyePetalsL += `<circle cx="38" cy="40.5" r="2.2" fill="${t.primary}" transform="rotate(${a} 38 48)"/>`;
+          eyePetalsR += `<circle cx="62" cy="40.5" r="2.2" fill="${t.primary}" transform="rotate(${a} 62 48)"/>`;
+        }
+        return `
+          <svg viewBox="0 0 100 100" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="${uid}_bg" cx="50%" cy="45%" r="64%">
+                <stop offset="0%" stop-color="#5c0c14"/>
+                <stop offset="68%" stop-color="#260508"/>
+                <stop offset="100%" stop-color="#0b0203"/>
+              </radialGradient>
+              <linearGradient id="${uid}_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffe7a3"/>
+                <stop offset="50%" stop-color="#d49b35"/>
+                <stop offset="100%" stop-color="#691515"/>
+              </linearGradient>
+              <radialGradient id="${uid}_bone" cx="45%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#fffdf7"/>
+                <stop offset="68%" stop-color="#f3e2c3"/>
+                <stop offset="100%" stop-color="#c9ad82"/>
+              </radialGradient>
+            </defs>
+            <circle cx="50" cy="50" r="48.5" fill="url(#${uid}_rim)"/>
+            <circle cx="50" cy="50" r="45.2" fill="url(#${uid}_bg)"/>
+            <circle cx="50" cy="50" r="41.5" fill="none" stroke="#ef4444" stroke-width="1.3" opacity="0.85"/>
+            <circle cx="50" cy="50" r="38.2" fill="none" stroke="#ffd97d" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.75"/>
+
+            <!-- Ornamentos laterais -->
+            <path d="M16,50 Q22,38 28,45 M84,50 Q78,38 72,45" stroke="#ffd97d" stroke-width="1.3" fill="none" opacity="0.8"/>
+
+            <!-- Silhueta do Crânio Calavera -->
+            <path d="M50,17 C31,17 22,29 22,45 C22,55 27,61 32,65 L34,76 C34,80 39,82 50,82 C61,82 66,80 66,76 L68,65 C73,61 78,55 78,45 C78,29 69,17 50,17 Z"
+                  fill="url(#${uid}_bone)" stroke="#3b150c" stroke-width="1.6"/>
+
+            <!-- Ornamento da Testa -->
+            <path d="M50,21 L54,27 L50,33 L46,27 Z" fill="${t.primary}" stroke="#3b150c" stroke-width="0.7"/>
+            <path d="M36,27 Q43,23 47,29 M64,27 Q57,23 53,29" stroke="#b91c1c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <circle cx="50" cy="27" r="2" fill="#ffd97d"/>
+
+            <!-- Órbitas florais -->
+            <g>
+              ${eyePetalsL}
+              ${eyePetalsR}
+              <circle cx="38" cy="48" r="6.4" fill="#1b0607" stroke="#ffd97d" stroke-width="1.1"/>
+              <circle cx="62" cy="48" r="6.4" fill="#1b0607" stroke="#ffd97d" stroke-width="1.1"/>
+              <circle cx="38" cy="48" r="2.2" fill="#ef4444"/>
+              <circle cx="62" cy="48" r="2.2" fill="#ef4444"/>
+            </g>
+
+            <!-- Bochechas decoradas -->
+            <circle cx="29" cy="57" r="3" fill="${t.accent}" opacity="0.85"/>
+            <circle cx="71" cy="57" r="3" fill="${t.accent}" opacity="0.85"/>
+
+            <!-- Nariz coração invertido -->
+            <path d="M50,52 C47,57 45,60 47.5,62 C49,63 50,61.5 50,60.5 C50,61.5 51,63 52.5,62 C55,60 53,57 50,52 Z" fill="#1b0607"/>
+
+            <!-- Sorriso e dentes -->
+            <path d="M37,69 Q50,74 63,69" stroke="#2c0d0b" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <line x1="42" y1="67.5" x2="42" y2="75.5" stroke="#2c0d0b" stroke-width="1.3"/>
+            <line x1="47.3" y1="68.5" x2="47.3" y2="76.5" stroke="#2c0d0b" stroke-width="1.3"/>
+            <line x1="52.7" y1="68.5" x2="52.7" y2="76.5" stroke="#2c0d0b" stroke-width="1.3"/>
+            <line x1="58" y1="67.5" x2="58" y2="75.5" stroke="#2c0d0b" stroke-width="1.3"/>
+          </svg>
+        `;
+      }
+
+      function svgPlayMat(tribeId, scored, customUid) {
+        const t = getTribe(tribeId);
+        const uid = customUid || nextUid('mat');
+        if (scored) {
+          return `
+            <svg viewBox="0 0 120 120" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="${uid}_sg" cx="50%" cy="45%" r="68%">
+                  <stop offset="0%" stop-color="#fff0b3"/>
+                  <stop offset="35%" stop-color="#e5a935"/>
+                  <stop offset="82%" stop-color="#8b5910"/>
+                  <stop offset="100%" stop-color="#422505"/>
+                </radialGradient>
+              </defs>
+              <rect x="2" y="2" width="116" height="116" rx="14" fill="url(#${uid}_sg)" stroke="#ffe9a6" stroke-width="2.5"/>
+              <rect x="8" y="8" width="104" height="104" rx="10" fill="none" stroke="#451a03" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <circle cx="60" cy="54" r="32" fill="${t.dark}" fill-opacity="0.22" stroke="#fff4c4" stroke-width="1.2"/>
+              <polygon points="60,26 67,44 86,44 71,55 77,74 60,63 43,74 49,55 34,44 53,44" fill="#fffbeb" stroke="#78350f" stroke-width="1.5"/>
+              <rect x="23" y="87" width="74" height="19" rx="9.5" fill="#2c1005" stroke="#ffe599" stroke-width="1.2"/>
+              <text x="60" y="100" text-anchor="middle" fill="#ffd97d" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="9.5" letter-spacing="1">1 PONTO</text>
+            </svg>
+          `;
+        }
+        return `
+          <svg viewBox="0 0 120 120" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="${uid}_mg" cx="50%" cy="45%" r="72%">
+                <stop offset="0%" stop-color="${t.mid}"/>
+                <stop offset="70%" stop-color="${t.dark}"/>
+                <stop offset="100%" stop-color="#120604"/>
+              </radialGradient>
+              <linearGradient id="${uid}_bd" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f6d277"/>
+                <stop offset="50%" stop-color="#b67f22"/>
+                <stop offset="100%" stop-color="#69450d"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="116" height="116" rx="14" fill="url(#${uid}_mg)" stroke="url(#${uid}_bd)" stroke-width="2.5"/>
+            <rect x="8.5" y="8.5" width="103" height="103" rx="10" fill="none" stroke="url(#${uid}_bd)" stroke-width="1.1" opacity="0.82"/>
+            <!-- Cantos ornamentais -->
+            <path d="M14,24 L14,14 L24,14 M96,14 L106,14 L106,24 M14,96 L14,106 L24,106 M96,106 L106,106 L106,96" stroke="#ffd97d" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <g opacity="0.28" transform="translate(10,10) scale(0.833)">
+              ${getTribePatternMarkup(t, uid)}
+            </g>
+            <circle cx="60" cy="60" r="28" fill="none" stroke="#ffd97d" stroke-width="0.9" stroke-dasharray="2.5 3.5" opacity="0.45"/>
+          </svg>
+        `;
+      }
+
+      function svgTribeEmblem(tribeId, customUid) {
+        return svgDiscBack(tribeId, customUid || nextUid('emb'));
+      }
+
+      function svgMainCrest() {
+        const uid = nextUid('crest');
+        return `
+          <svg viewBox="0 0 140 140" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto drop-shadow-[0_10px_20px_rgba(0,0,0,0.85)]" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="${uid}_g" cx="45%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#7f1d1d"/>
+                <stop offset="60%" stop-color="#3b090d"/>
+                <stop offset="100%" stop-color="#140305"/>
+              </radialGradient>
+              <linearGradient id="${uid}_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff0b8"/>
+                <stop offset="50%" stop-color="#e6b84c"/>
+                <stop offset="100%" stop-color="#875810"/>
+              </linearGradient>
+              <radialGradient id="${uid}_ivory" cx="45%" cy="32%" r="65%">
+                <stop offset="0%" stop-color="#fffdf8"/>
+                <stop offset="70%" stop-color="#f2dfc0"/>
+                <stop offset="100%" stop-color="#bfa176"/>
+              </radialGradient>
+            </defs>
+            <circle cx="70" cy="70" r="66" fill="url(#${uid}_gold)"/>
+            <circle cx="70" cy="70" r="61" fill="url(#${uid}_g)"/>
+            <circle cx="70" cy="70" r="55" fill="none" stroke="url(#${uid}_gold)" stroke-width="1.4" stroke-dasharray="3 3"/>
+            <!-- Flores laterais -->
+            <circle cx="24" cy="70" r="8" fill="#f59e0b" stroke="#fde68a" stroke-width="1.2"/>
+            <circle cx="116" cy="70" r="8" fill="#f59e0b" stroke="#fde68a" stroke-width="1.2"/>
+            <circle cx="24" cy="70" r="3" fill="#451a03"/>
+            <circle cx="116" cy="70" r="3" fill="#451a03"/>
+            <!-- Crânio central -->
+            <path d="M70,25 C46,25 35,40 35,61 C35,74 42,82 48,87 L50,101 C50,106 57,109 70,109 C83,109 90,106 90,101 L92,87 C98,82 105,74 105,61 C105,40 94,25 70,25 Z"
+                  fill="url(#${uid}_ivory)" stroke="#2b0b08" stroke-width="2"/>
+            <!-- Flor na testa -->
+            <circle cx="70" cy="39" r="6.5" fill="#e11d48" stroke="#ffd97d" stroke-width="1.2"/>
+            <circle cx="70" cy="39" r="2.4" fill="#fef08a"/>
+            <!-- Olhos -->
+            <circle cx="54" cy="64" r="9.5" fill="#180506" stroke="#e6b84c" stroke-width="1.6"/>
+            <circle cx="86" cy="64" r="9.5" fill="#180506" stroke="#e6b84c" stroke-width="1.6"/>
+            <circle cx="54" cy="64" r="3.4" fill="#f59e0b"/>
+            <circle cx="86" cy="64" r="3.4" fill="#f59e0b"/>
+            <!-- Nariz e Dentes -->
+            <path d="M70,71 C66,77 63,81 67,83.5 C69,84.5 70,83 70,81.5 C70,83 71,84.5 73,83.5 C77,81 74,77 70,71 Z" fill="#180506"/>
+            <path d="M53,93 Q70,99 87,93" stroke="#2b0b08" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <line x1="60" y1="91" x2="60" y2="101" stroke="#2b0b08" stroke-width="1.6"/>
+            <line x1="66.5" y1="92.5" x2="66.5" y2="102.5" stroke="#2b0b08" stroke-width="1.6"/>
+            <line x1="73.5" y1="92.5" x2="73.5" y2="102.5" stroke="#2b0b08" stroke-width="1.6"/>
+            <line x1="80" y1="91" x2="80" y2="101" stroke="#2b0b08" stroke-width="1.6"/>
+          </svg>
+        `;
+      }
+
+      // =========================================================================
+      // 3. MOTOR DE ÁUDIO SINTETIZADO (WEB AUDIO API) & HÁPTICA
+      // =========================================================================
+      const SoundEngine = {
+        ctx: null,
+        muted: localStorage.getItem(STORAGE_KEYS.MUTED) === '1',
+
+        unlock() {
+          if (this.muted) return;
+          try {
+            if (!this.ctx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (AudioCtx) this.ctx = new AudioCtx();
+            }
+            if (this.ctx && this.ctx.state === 'suspended') {
+              this.ctx.resume();
+            }
+          } catch (_) {}
+        },
+
+        toggleMute() {
+          this.muted = !this.muted;
+          localStorage.setItem(STORAGE_KEYS.MUTED, this.muted ? '1' : '0');
+          if (!this.muted) this.unlock();
+          return this.muted;
+        },
+
+        tone(freq, dur, type = 'sine', vol = 0.14, delay = 0, slideTo = null) {
+          if (this.muted) return;
+          this.unlock();
+          if (!this.ctx) return;
+          try {
+            const now = this.ctx.currentTime + delay;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            if (slideTo) {
+              osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), now + dur);
+            }
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + dur + 0.02);
+          } catch (_) {}
+        },
+
+        placeDisc() {
+          this.tone(185, 0.09, 'triangle', 0.2, 0, 95);
+          this.tone(360, 0.04, 'sine', 0.07, 0, 140);
+        },
+
+        bidRaise(amount = 1) {
+          const base = 360 + Math.min(amount, 16) * 24;
+          this.tone(base, 0.13, 'triangle', 0.16, 0);
+          this.tone(base * 1.25, 0.16, 'sine', 0.14, 0.055);
+        },
+
+        pass() {
+          this.tone(240, 0.12, 'sine', 0.12, 0, 165);
+        },
+
+        flipStart() {
+          this.tone(320, 0.08, 'sine', 0.08, 0, 520);
+        },
+
+        flowerReveal(streak = 1) {
+          const scale = [523.25, 587.33, 659.25, 783.99, 880, 987.77, 1046.5];
+          const root = scale[(streak - 1) % scale.length];
+          this.tone(root, 0.24, 'triangle', 0.18, 0);
+          this.tone(root * 1.5, 0.3, 'sine', 0.14, 0.07);
+        },
+
+        skullReveal() {
+          this.tone(110, 0.55, 'sawtooth', 0.22, 0, 48);
+          this.tone(116.5, 0.55, 'sawtooth', 0.18, 0.02, 44);
+          this.tone(72, 0.7, 'triangle', 0.26, 0.05, 36);
+        },
+
+        roundWin() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            this.tone(f, 0.28, 'triangle', 0.16, i * 0.08);
+          });
+        },
+
+        gameWin() {
+          [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+            this.tone(f, 0.42, 'triangle', 0.18, i * 0.09);
+          });
+        },
+
+        penalty() {
+          this.tone(160, 0.25, 'triangle', 0.18, 0, 95);
+        },
+
+        click() {
+          this.tone(620, 0.035, 'sine', 0.06, 0);
+        }
+      };
+
+      function haptic(pattern) {
+        try {
+          if (navigator && typeof navigator.vibrate === 'function') {
+            navigator.vibrate(pattern);
+          }
+        } catch (_) {}
+      }
+
+      // =========================================================================
+      // 4. UTILITÁRIOS DE ESTADO, IDENTIDADE E PERSISTÊNCIA
+      // =========================================================================
+      function getOrCreatePlayerId() {
+        let id = localStorage.getItem(STORAGE_KEYS.PLAYER_ID);
+        if (!id) {
+          id = 'p_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+          localStorage.setItem(STORAGE_KEYS.PLAYER_ID, id);
+        }
+        return id;
+      }
+
+      function generateRoomCode() {
+        let out = '';
+        for (let i = 0; i < 4; i++) {
+          out += ROOM_ALPHABET[Math.floor(Math.random() * ROOM_ALPHABET.length)];
+        }
+        return out;
+      }
+
+      function genActionId() {
+        return Math.random().toString(36).slice(2, 9) + '_' + Date.now().toString(36);
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function buildInviteUrl(roomCode) {
+        const url = new URL(window.location.href);
+        url.search = '';
+        url.hash = '';
+        url.searchParams.set('room', roomCode);
+        return url.toString();
+      }
+
+      // =========================================================================
+      // 5. ESTADO DA APLICAÇÃO & REDE P2P (HOST-AUTORITATIVO)
+      // =========================================================================
+      const myPlayerId = getOrCreatePlayerId();
+
+      const appState = {
+        screen: 'HOME', // 'HOME' | 'LOBBY' | 'GAME' | 'GAMEOVER'
+        nickname: localStorage.getItem(STORAGE_KEYS.NICKNAME) || '',
+        tribe: localStorage.getItem(STORAGE_KEYS.TRIBE) || TRIBES[0].id,
+        roomInput: '',
+        roomCode: '',
+        isHost: false,
+        connStatus: 'IDLE', // 'IDLE' | 'CONNECTING' | 'CONNECTED' | 'RECONNECTING' | 'DISCONNECTED'
+        selectedDiscId: null, // Seleção local na mão para evitar toque acidental
+        bidDraft: 1,
+        viewState: null, // Estado sanitizado recebido do Host (ou gerado pelo Host para si)
+        lastRevealSeqHandled: 0,
+        revealedFlipActive: false,
+        reactions: [], // { id, playerId, emoji, ts }
+        hostDisconnectBanner: false
+      };
+
+      // Ler ?room=XXXX automaticamente
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const roomFromUrl = (params.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+        if (roomFromUrl.length === 4) {
+          appState.roomInput = roomFromUrl;
+        }
+      } catch (_) {}
+
+      // Objetos de Rede & Timers (Host & Client)
+      let peer = null;
+      let hostConnection = null; // Para o Cliente: conexão com o Host
+      const clientConnections = new Map(); // No Host: playerId -> DataConnection
+      const activeTimers = new Set();
+      let heartbeatInterval = null;
+      let botScheduleTimer = null;
+
+      function setSafeTimeout(fn, ms) {
+        const id = setTimeout(() => {
+          activeTimers.delete(id);
+          fn();
+        }, ms);
+        activeTimers.add(id);
+        return id;
+      }
+
+      function clearAllTimers() {
+        for (const id of activeTimers) {
+          clearTimeout(id);
+        }
+        activeTimers.clear();
+        if (botScheduleTimer) {
+          clearTimeout(botScheduleTimer);
+          botScheduleTimer = null;
+        }
+      }
+
+      function showToast(msg, tone = 'gold') {
+        const root = document.getElementById('toast-root');
+        if (!root) return;
+        const el = document.createElement('div');
+        const colors = tone === 'error'
+          ? 'bg-red-950/95 border-red-400/60 text-red-100'
+          : tone === 'success'
+            ? 'bg-emerald-950/95 border-emerald-400/60 text-emerald-100'
+            : 'bg-[#2a120a]/95 border-[#e6b84c]/65 text-[#fde68a]';
+        el.className = `px-4 py-2 rounded-full border shadow-xl text-xs sm:text-sm font-semibold text-center backdrop-blur-md transition-all duration-300 ${colors}`;
+        el.textContent = msg;
+        root.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-8px)';
+          setTimeout(() => el.remove(), 300);
+        }, 2500);
+      }
+
+      // =========================================================================
+      // 6. MOTOR DE REGRAS OFICIAIS DO SKULL (EXCLUSIVO DO HOST)
+      // =========================================================================
+      let hostState = null;
+      const processedActionIds = new Set();
+      const processedActionOrder = [];
+
+      function recordActionId(actionId) {
+        if (!actionId) return true;
+        if (processedActionIds.has(actionId)) return false;
+        processedActionIds.add(actionId);
+        processedActionOrder.push(actionId);
+        if (processedActionOrder.length > 200) {
+          const old = processedActionOrder.shift();
+          processedActionIds.delete(old);
+        }
+        return true;
+      }
+
+      function createFreshDiscs(playerId) {
+        return [
+          { id: `${playerId}_f1`, type: 'flower' },
+          { id: `${playerId}_f2`, type: 'flower' },
+          { id: `${playerId}_f3`, type: 'flower' },
+          { id: `${playerId}_sk`, type: 'skull' }
+        ];
+      }
+
+      function createInitialHostState(roomCode, hostName, hostTribe) {
+        return {
+          roomCode,
+          phase: 'LOBBY',
+          players: [
+            {
+              id: myPlayerId,
+              name: hostName,
+              tribe: hostTribe,
+              isBot: false,
+              isHost: true,
+              connected: true,
+              lastSeen: Date.now(),
+              points: 0,
+              eliminated: false,
+              hand: [],
+              stack: [],
+              hasPassed: false
+            }
+          ],
+          roundNumber: 0,
+          roundStarterId: null,
+          activePlayerId: null,
+          currentBid: 0,
+          highestBidderId: null,
+          revealedCount: 0,
+          revealAnimating: false,
+          lastRevealed: null,
+          revealSeq: 0,
+          penalty: null,
+          chooseStarterById: null,
+          winnerId: null,
+          winReason: null,
+          lastActionText: 'Aguardando jogadores na cantina...',
+          privateNotices: {},
+          turnStartedAt: Date.now()
+        };
+      }
+
+      function getLivingPlayers(state = hostState) {
+        return state.players.filter(p => !p.eliminated);
+      }
+
+      function getTotalDiscsOnTable(state = hostState) {
+        return state.players.reduce((sum, p) => sum + (p.eliminated ? 0 : p.stack.length), 0);
+      }
+
+      function getNextPlayerIdClockwise(fromId, predicateFn) {
+        const list = hostState.players;
+        const startIdx = list.findIndex(p => p.id === fromId);
+        if (startIdx === -1) return null;
+        for (let step = 1; step <= list.length; step++) {
+          const cand = list[(startIdx + step) % list.length];
+          if (predicateFn(cand)) return cand.id;
+        }
+        return null;
+      }
+
+      function setupRound(starterId) {
+        clearAllTimers();
+        hostState.roundNumber += 1;
+        hostState.phase = 'OPENING';
+        hostState.currentBid = 0;
+        hostState.highestBidderId = null;
+        hostState.revealedCount = 0;
+        hostState.revealAnimating = false;
+        hostState.lastRevealed = null;
+        hostState.penalty = null;
+        hostState.chooseStarterById = null;
+        hostState.privateNotices = {};
+
+        for (const p of hostState.players) {
+          if (p.eliminated) {
+            p.hand = [];
+            p.stack = [];
+            p.hasPassed = true;
+            continue;
+          }
+          // Recupera discos colocados na mesa de volta para a mão
+          const recovered = p.stack.map(d => ({ id: d.id, type: d.type }));
+          p.hand = shuffleArray([...p.hand, ...recovered]);
+          p.stack = [];
+          p.hasPassed = false;
+        }
+
+        const living = getLivingPlayers();
+        let starter = living.find(p => p.id === starterId);
+        if (!starter && living.length > 0) {
+          starter = living[0];
+        }
+        hostState.roundStarterId = starter ? starter.id : null;
+        hostState.activePlayerId = hostState.roundStarterId;
+        hostState.turnStartedAt = Date.now();
+        hostState.lastActionText = `Rodada ${hostState.roundNumber}: todos colocam 1 disco inicial.`;
+      }
+
+      function startNewMatch() {
+        if (!hostState || hostState.players.length < 3) return;
+        clearAllTimers();
+        hostState.roundNumber = 0;
+        hostState.winnerId = null;
+        hostState.winReason = null;
+        for (const p of hostState.players) {
+          p.points = 0;
+          p.eliminated = false;
+          p.hand = createFreshDiscs(p.id);
+          p.stack = [];
+          p.hasPassed = false;
+        }
+        const first = hostState.players[Math.floor(Math.random() * hostState.players.length)];
+        setupRound(first.id);
+        broadcastHostState();
+        scheduleBotCheck();
+      }
+
+      function sanitizeStateFor(viewerId) {
+        if (!hostState) return null;
+        const s = hostState;
+        const totalDiscsOnTable = getTotalDiscsOnTable(s);
+
+        const players = s.players.map(p => {
+          const isViewer = p.id === viewerId;
+          return {
+            id: p.id,
+            name: p.name,
+            tribe: p.tribe,
+            isBot: p.isBot,
+            isHost: p.isHost,
+            connected: p.connected,
+            points: p.points,
+            eliminated: p.eliminated,
+            hasPassed: p.hasPassed,
+            handCount: p.hand.length,
+            totalDiscs: p.hand.length + p.stack.length,
+            hand: isViewer ? p.hand.map(d => ({ id: d.id, type: d.type })) : null,
+            stack: p.stack.map(d => ({
+              id: d.id,
+              revealed: !!d.revealed,
+              type: (d.revealed || isViewer) ? d.type : null
+            }))
+          };
+        });
+
+        let sanitizedPenalty = null;
+        if (s.penalty) {
+          const pen = s.penalty;
+          const showTypes = pen.isSelfSkull && viewerId === pen.challengerId;
+          sanitizedPenalty = {
+            challengerId: pen.challengerId,
+            skullOwnerId: pen.skullOwnerId,
+            isSelfSkull: pen.isSelfSkull,
+            pool: pen.pool.map((d, idx) => ({
+              idx,
+              id: showTypes ? d.id : null,
+              type: showTypes ? d.type : null
+            }))
+          };
+        }
+
+        return {
+          roomCode: s.roomCode,
+          phase: s.phase,
+          players,
+          roundNumber: s.roundNumber,
+          roundStarterId: s.roundStarterId,
+          activePlayerId: s.activePlayerId,
+          currentBid: s.currentBid,
+          highestBidderId: s.highestBidderId,
+          revealedCount: s.revealedCount,
+          revealAnimating: s.revealAnimating,
+          lastRevealed: s.lastRevealed,
+          totalDiscsOnTable,
+          penalty: sanitizedPenalty,
+          chooseStarterById: s.chooseStarterById,
+          winnerId: s.winnerId,
+          winReason: s.winReason,
+          lastActionText: s.lastActionText,
+          privateNotice: s.privateNotices[viewerId] || null,
+          turnStartedAt: s.turnStartedAt
+        };
+      }
+
+      function broadcastHostState() {
+        if (!appState.isHost || !hostState) return;
+        // Atualiza o próprio Host
+        applyReceivedState(sanitizeStateFor(myPlayerId));
+        // Envia para cada cliente conectado com sanitização individual
+        for (const [playerId, conn] of clientConnections.entries()) {
+          if (conn && conn.open) {
+            try {
+              conn.send({
+                type: 'STATE',
+                state: sanitizeStateFor(playerId)
+              });
+            } catch (_) {}
+          }
+        }
+      }
+
+      function processHostAction(playerId, action) {
+        if (!appState.isHost || !hostState || !action || !action.type) return;
+        if (!recordActionId(action.actionId)) return;
+
+        const p = hostState.players.find(pl => pl.id === playerId);
+        if (!p) return;
+        p.lastSeen = Date.now();
+
+        const { type, payload = {} } = action;
+
+        // Ações de Lobby
+        if (type === 'START_GAME') {
+          if (!p.isHost || hostState.phase !== 'LOBBY') return;
+          if (hostState.players.length < 3) return;
+          startNewMatch();
+          return;
+        }
+
+        if (type === 'RESTART_GAME') {
+          if (!p.isHost) return;
+          if (hostState.phase !== 'GAME_OVER' && hostState.phase !== 'LOBBY') return;
+          startNewMatch();
+          return;
+        }
+
+        if (type === 'RETURN_TO_LOBBY') {
+          if (!p.isHost) return;
+          clearAllTimers();
+          hostState.phase = 'LOBBY';
+          hostState.winnerId = null;
+          hostState.winReason = null;
+          hostState.lastActionText = 'De volta à sala de espera.';
+          broadcastHostState();
+          return;
+        }
+
+        if (type === 'REACTION') {
+          const emoji = REACTIONS.includes(payload.emoji) ? payload.emoji : null;
+          if (!emoji) return;
+          broadcastReaction(playerId, emoji);
+          return;
+        }
+
+        if (p.eliminated) return;
+
+        // FASE 1: OPENING (cada vivo coloca 1 disco inicial)
+        if (hostState.phase === 'OPENING' && type === 'PLACE_DISC') {
+          if (p.stack.length >= 1 || p.hand.length === 0) return;
+          const idx = p.hand.findIndex(d => d.id === payload.discId);
+          if (idx === -1) return;
+          const [disc] = p.hand.splice(idx, 1);
+          p.stack.push({ id: disc.id, type: disc.type, revealed: false });
+
+          const living = getLivingPlayers();
+          const allReady = living.every(lp => lp.stack.length >= 1);
+          if (allReady) {
+            hostState.phase = 'ACTION';
+            hostState.activePlayerId = hostState.roundStarterId;
+            hostState.turnStartedAt = Date.now();
+            const starter = hostState.players.find(pl => pl.id === hostState.activePlayerId);
+            hostState.lastActionText = `Todos abriram! Vez de ${starter ? starter.name : ''}.`;
+          } else {
+            const remaining = living.filter(lp => lp.stack.length === 0).length;
+            hostState.lastActionText = `${p.name} colocou o disco inicial (${remaining} restante${remaining > 1 ? 's' : ''}).`;
+          }
+          broadcastHostState();
+          scheduleBotCheck();
+          return;
+        }
+
+        // FASE 2: ACTION (colocar mais 1 disco OU iniciar aposta)
+        if (hostState.phase === 'ACTION') {
+          if (hostState.activePlayerId !== playerId) return;
+
+          if (type === 'PLACE_DISC') {
+            if (p.hand.length === 0) return; // Obrigado a apostar se mão vazia
+            const idx = p.hand.findIndex(d => d.id === payload.discId);
+            if (idx === -1) return;
+            const [disc] = p.hand.splice(idx, 1);
+            p.stack.push({ id: disc.id, type: disc.type, revealed: false });
+            const nextId = getNextPlayerIdClockwise(playerId, cand => !cand.eliminated);
+            hostState.activePlayerId = nextId;
+            hostState.turnStartedAt = Date.now();
+            const nextP = hostState.players.find(pl => pl.id === nextId);
+            hostState.lastActionText = `${p.name} empilhou um disco. Vez de ${nextP ? nextP.name : ''}.`;
+            broadcastHostState();
+            scheduleBotCheck();
+            return;
+          }
+
+          if (type === 'PLACE_BID') {
+            const maxBid = getTotalDiscsOnTable();
+            const amount = Number(payload.amount);
+            if (!Number.isInteger(amount) || amount < 1 || amount > maxBid) return;
+            hostState.currentBid = amount;
+            hostState.highestBidderId = playerId;
+            p.hasPassed = false;
+
+            if (amount === maxBid) {
+              enterRevealingPhase(`${p.name} apostou o máximo (${amount})! Hora da revelação!`);
+              return;
+            }
+
+            const nextBidder = getNextPlayerIdClockwise(playerId, cand => !cand.eliminated && !cand.hasPassed && cand.id !== playerId);
+            if (!nextBidder) {
+              enterRevealingPhase(`${p.name} venceu a aposta com ${amount}.`);
+              return;
+            }
+            hostState.phase = 'BIDDING';
+            hostState.activePlayerId = nextBidder;
+            hostState.turnStartedAt = Date.now();
+            hostState.lastActionText = `${p.name} iniciou o leilão apostando ${amount}!`;
+            broadcastHostState();
+            scheduleBotCheck();
+            return;
+          }
+        }
+
+        // FASE 3: BIDDING (aumentar aposta ou passar)
+        if (hostState.phase === 'BIDDING') {
+          if (hostState.activePlayerId !== playerId || p.hasPassed) return;
+
+          if (type === 'PLACE_BID') {
+            const maxBid = getTotalDiscsOnTable();
+            const amount = Number(payload.amount);
+            if (!Number.isInteger(amount) || amount <= hostState.currentBid || amount > maxBid) return;
+            hostState.currentBid = amount;
+            hostState.highestBidderId = playerId;
+
+            if (amount === maxBid) {
+              enterRevealingPhase(`${p.name} foi ao teto máximo (${amount})! Revelação imediata!`);
+              return;
+            }
+
+            const nextBidder = getNextPlayerIdClockwise(playerId, cand => !cand.eliminated && !cand.hasPassed && cand.id !== hostState.highestBidderId);
+            if (!nextBidder) {
+              enterRevealingPhase(`${p.name} venceu o leilão com ${amount}!`);
+              return;
+            }
+            hostState.activePlayerId = nextBidder;
+            hostState.turnStartedAt = Date.now();
+            hostState.lastActionText = `${p.name} subiu a aposta para ${amount}!`;
+            broadcastHostState();
+            scheduleBotCheck();
+            return;
+          }
+
+          if (type === 'PASS_BID') {
+            if (playerId === hostState.highestBidderId) return; // Quem tem maior aposta não passa
+            p.hasPassed = true;
+            const remainingBidders = getLivingPlayers().filter(cand => !cand.hasPassed);
+            if (remainingBidders.length <= 1) {
+              const winner = hostState.players.find(pl => pl.id === hostState.highestBidderId);
+              enterRevealingPhase(`${p.name} passou. ${winner ? winner.name : ''} revela ${hostState.currentBid} disco${hostState.currentBid > 1 ? 's' : ''}!`);
+              return;
+            }
+            const nextBidder = getNextPlayerIdClockwise(playerId, cand => !cand.eliminated && !cand.hasPassed);
+            if (!nextBidder || nextBidder === hostState.highestBidderId) {
+              const winner = hostState.players.find(pl => pl.id === hostState.highestBidderId);
+              enterRevealingPhase(`${p.name} passou. ${winner ? winner.name : ''} inicia a revelação!`);
+              return;
+            }
+            hostState.activePlayerId = nextBidder;
+            hostState.turnStartedAt = Date.now();
+            hostState.lastActionText = `${p.name} passou no leilão.`;
+            broadcastHostState();
+            scheduleBotCheck();
+            return;
+          }
+        }
+
+        // FASE 4: REVEALING (OBRIGATÓRIO revelar própria pilha inteira antes das adversárias)
+        if (hostState.phase === 'REVEALING') {
+          if (type !== 'REVEAL_DISC') return;
+          if (playerId !== hostState.highestBidderId) return;
+          if (hostState.revealAnimating) return;
+
+          const challenger = p;
+          const targetId = payload.targetPlayerId;
+          const target = hostState.players.find(pl => pl.id === targetId && !pl.eliminated);
+          if (!target) return;
+
+          // REGRA OFICIAL OBRIGATÓRIA: revelar toda a própria pilha de cima para baixo primeiro
+          const hasUnrevealedOwn = challenger.stack.some(d => !d.revealed);
+          if (hasUnrevealedOwn && target.id !== challenger.id) {
+            return;
+          }
+
+          // Encontrar o disco do topo não revelado (maior índice)
+          let topIdx = -1;
+          for (let i = target.stack.length - 1; i >= 0; i--) {
+            if (!target.stack[i].revealed) {
+              topIdx = i;
+              break;
+            }
+          }
+          if (topIdx === -1) return;
+
+          const disc = target.stack[topIdx];
+          disc.revealed = true;
+          hostState.revealAnimating = true;
+          hostState.revealSeq += 1;
+          hostState.lastRevealed = {
+            seq: hostState.revealSeq,
+            targetId: target.id,
+            discIndex: topIdx,
+            type: disc.type,
+            byName: challenger.name,
+            targetName: target.name
+          };
+
+          if (disc.type === 'flower') {
+            hostState.revealedCount += 1;
+            hostState.lastActionText = `${challenger.name} revelou uma FLOR de ${target.id === challenger.id ? 'sua pilha' : target.name} (${hostState.revealedCount}/${hostState.currentBid}).`;
+            broadcastHostState();
+
+            setSafeTimeout(() => {
+              if (!hostState || hostState.phase !== 'REVEALING') return;
+              hostState.revealAnimating = false;
+              if (hostState.revealedCount >= hostState.currentBid) {
+                challenger.points += 1;
+                if (challenger.points >= 2) {
+                  hostState.phase = 'GAME_OVER';
+                  hostState.winnerId = challenger.id;
+                  hostState.winReason = 'TWO_POINTS';
+                  hostState.lastActionText = `${challenger.name} completou 2 pontos e venceu o Skull!`;
+                  broadcastHostState();
+                  return;
+                }
+                hostState.phase = 'ROUND_END';
+                hostState.lastActionText = `${challenger.name} acertou todas! +1 ponto no tapete!`;
+                broadcastHostState();
+                setSafeTimeout(() => {
+                  if (!hostState || hostState.phase !== 'ROUND_END') return;
+                  setupRound(challenger.id);
+                  broadcastHostState();
+                  scheduleBotCheck();
+                }, 2000);
+                return;
+              }
+              hostState.turnStartedAt = Date.now();
+              broadcastHostState();
+              scheduleBotCheck();
+            }, 1100);
+            return;
+          }
+
+          // CAVEIRA REVELADA!
+          const isSelfSkull = target.id === challenger.id;
+          hostState.lastActionText = `CAVEIRA! ${challenger.name} caiu na caveira de ${isSelfSkull ? 'si mesmo' : target.name}!`;
+          broadcastHostState();
+
+          setSafeTimeout(() => {
+            if (!hostState || hostState.phase !== 'REVEALING') return;
+            hostState.revealAnimating = false;
+            handleSkullHit(challenger, target, isSelfSkull);
+          }, 1450);
+          return;
+        }
+
+        // FASE 5: PENALTY (eliminação permanente de 1 disco)
+        if (hostState.phase === 'PENALTY' && type === 'PENALTY_DISCARD') {
+          const pen = hostState.penalty;
+          if (!pen) return;
+          const expectedActorId = pen.isSelfSkull ? pen.challengerId : pen.skullOwnerId;
+          if (playerId !== expectedActorId) return;
+
+          const idx = Number(payload.poolIndex);
+          if (!Number.isInteger(idx) || idx < 0 || idx >= pen.pool.length) return;
+          const lostDisc = pen.pool[idx];
+          const challenger = hostState.players.find(pl => pl.id === pen.challengerId);
+          if (!challenger) return;
+
+          // Remover permanentemente o disco escolhido de hand/stack do challenger
+          challenger.hand = challenger.hand.filter(d => d.id !== lostDisc.id);
+          challenger.stack = challenger.stack.filter(d => d.id !== lostDisc.id);
+
+          const remainingDiscs = challenger.hand.length + challenger.stack.length;
+          if (remainingDiscs <= 0) {
+            challenger.eliminated = true;
+          }
+
+          // Aviso privado somente para o apostador se foi golpe de adversário
+          if (!pen.isSelfSkull) {
+            const label = lostDisc.type === 'skull' ? 'sua CAVEIRA' : 'uma FLOR';
+            hostState.privateNotices[challenger.id] = `Você perdeu permanentemente ${label}.`;
+          }
+
+          const living = getLivingPlayers();
+          if (living.length === 1) {
+            hostState.phase = 'GAME_OVER';
+            hostState.winnerId = living[0].id;
+            hostState.winReason = 'LAST_SURVIVOR';
+            hostState.lastActionText = `${living[0].name} é o único sobrevivente e venceu o Skull!`;
+            broadcastHostState();
+            return;
+          }
+
+          const nextStarterId = pen.isSelfSkull ? challenger.id : pen.skullOwnerId;
+          const lostText = pen.isSelfSkull
+            ? `${challenger.name} descartou um disco.`
+            : `${hostState.players.find(pl => pl.id === pen.skullOwnerId)?.name || 'Oponente'} eliminou 1 disco oculto de ${challenger.name}.`;
+
+          hostState.lastActionText = lostText;
+          hostState.penalty = null;
+          hostState.phase = 'ROUND_END';
+          broadcastHostState();
+
+          setSafeTimeout(() => {
+            if (!hostState || hostState.phase !== 'ROUND_END') return;
+            setupRound(nextStarterId);
+            broadcastHostState();
+            scheduleBotCheck();
+          }, 1550);
+          return;
+        }
+
+        // FASE 6: CHOOSE_NEXT_STARTER (caso raro: eliminado pela própria caveira com 1 único disco escolhe próximo inicial)
+        if (hostState.phase === 'CHOOSE_NEXT_STARTER' && type === 'CHOOSE_NEXT_STARTER') {
+          if (playerId !== hostState.chooseStarterById) return;
+          const target = hostState.players.find(pl => pl.id === payload.targetPlayerId && !pl.eliminated);
+          if (!target) return;
+          setupRound(target.id);
+          broadcastHostState();
+          scheduleBotCheck();
+        }
+      }
+
+      function enterRevealingPhase(message) {
+        hostState.phase = 'REVEALING';
+        hostState.activePlayerId = hostState.highestBidderId;
+        hostState.revealedCount = 0;
+        hostState.revealAnimating = false;
+        hostState.turnStartedAt = Date.now();
+        hostState.lastActionText = message;
+        broadcastHostState();
+        scheduleBotCheck();
+      }
+
+      function handleSkullHit(challenger, skullOwner, isSelfSkull) {
+        // Reúne todos os discos atuais do apostador (mão + pilha na mesa)
+        const allDiscs = [
+          ...challenger.hand.map(d => ({ id: d.id, type: d.type })),
+          ...challenger.stack.map(d => ({ id: d.id, type: d.type }))
+        ];
+
+        // Caso de borda: só tinha 1 disco no total -> eliminado imediatamente!
+        if (allDiscs.length <= 1) {
+          challenger.hand = [];
+          challenger.stack = [];
+          challenger.eliminated = true;
+
+          const living = getLivingPlayers();
+          if (living.length === 1) {
+            hostState.phase = 'GAME_OVER';
+            hostState.winnerId = living[0].id;
+            hostState.winReason = 'LAST_SURVIVOR';
+            hostState.lastActionText = `${challenger.name} foi eliminado! ${living[0].name} venceu como último sobrevivente!`;
+            broadcastHostState();
+            return;
+          }
+
+          if (isSelfSkull) {
+            // Regra oficial: eliminado pela própria caveira escolhe quem começa a próxima rodada
+            if (challenger.isBot || !challenger.connected) {
+              const autoChoice = living[Math.floor(Math.random() * living.length)];
+              setupRound(autoChoice.id);
+              hostState.lastActionText = `${challenger.name} foi eliminado e ${autoChoice.name} inicia a próxima rodada.`;
+            } else {
+              hostState.phase = 'CHOOSE_NEXT_STARTER';
+              hostState.chooseStarterById = challenger.id;
+              hostState.lastActionText = `${challenger.name} foi eliminado e escolhe quem começa a próxima rodada.`;
+            }
+            broadcastHostState();
+            scheduleBotCheck();
+            return;
+          }
+
+          // Eliminado por caveira adversária: o dono da caveira inicia a próxima rodada
+          hostState.lastActionText = `${challenger.name} perdeu seu último disco e foi eliminado!`;
+          hostState.phase = 'ROUND_END';
+          broadcastHostState();
+          setSafeTimeout(() => {
+            if (!hostState || hostState.phase !== 'ROUND_END') return;
+            setupRound(skullOwner.id);
+            broadcastHostState();
+            scheduleBotCheck();
+          }, 1700);
+          return;
+        }
+
+        // 2+ discos restantes -> Fase PENALTY
+        const pool = isSelfSkull ? allDiscs : shuffleArray(allDiscs);
+        hostState.phase = 'PENALTY';
+        hostState.penalty = {
+          challengerId: challenger.id,
+          skullOwnerId: skullOwner.id,
+          isSelfSkull,
+          pool
+        };
+        hostState.activePlayerId = isSelfSkull ? challenger.id : skullOwner.id;
+        hostState.turnStartedAt = Date.now();
+        hostState.lastActionText = isSelfSkull
+          ? `${challenger.name} escolhe 1 de seus discos para descartar.`
+          : `${skullOwner.name} sorteia 1 disco oculto de ${challenger.name} para eliminar.`;
+        broadcastHostState();
+        scheduleBotCheck();
+      }
+
+      // =========================================================================
+      // 7. INTELIGÊNCIA ARTIFICIAL DOS BOTS (PLÁUSIVEL E ANTI-TRAVAMENTO)
+      // =========================================================================
+      function scheduleBotCheck() {
+        if (!appState.isHost || !hostState) return;
+        if (botScheduleTimer) {
+          clearTimeout(botScheduleTimer);
+          botScheduleTimer = null;
+        }
+        if (hostState.revealAnimating) return;
+
+        const phase = hostState.phase;
+        if (!['OPENING', 'ACTION', 'BIDDING', 'REVEALING', 'PENALTY', 'CHOOSE_NEXT_STARTER'].includes(phase)) {
+          return;
+        }
+
+        let botToAct = null;
+        if (phase === 'OPENING') {
+          botToAct = getLivingPlayers().find(p => p.isBot && p.stack.length === 0);
+        } else if (phase === 'REVEALING') {
+          const b = hostState.players.find(p => p.id === hostState.highestBidderId);
+          if (b && b.isBot && !b.eliminated) botToAct = b;
+        } else if (phase === 'PENALTY' && hostState.penalty) {
+          const actorId = hostState.penalty.isSelfSkull
+            ? hostState.penalty.challengerId
+            : hostState.penalty.skullOwnerId;
+          const b = hostState.players.find(p => p.id === actorId);
+          if (b && b.isBot) botToAct = b;
+        } else if (phase === 'CHOOSE_NEXT_STARTER') {
+          const b = hostState.players.find(p => p.id === hostState.chooseStarterById);
+          if (b && b.isBot) botToAct = b;
+        } else {
+          const b = hostState.players.find(p => p.id === hostState.activePlayerId);
+          if (b && b.isBot && !b.eliminated) botToAct = b;
+        }
+
+        if (!botToAct) return;
+        const delay = 720 + Math.floor(Math.random() * 580);
+        botScheduleTimer = setTimeout(() => {
+          botScheduleTimer = null;
+          runBotTurn(botToAct.id);
+        }, delay);
+      }
+
+      function runBotTurn(botId) {
+        if (!appState.isHost || !hostState || hostState.revealAnimating) return;
+        const bot = hostState.players.find(p => p.id === botId);
+        if (!bot || !bot.isBot) return;
+
+        const phase = hostState.phase;
+        const totalTable = getTotalDiscsOnTable();
+        const botHasSkullInStack = bot.stack.some(d => d.type === 'skull');
+
+        if (phase === 'OPENING' && bot.stack.length === 0 && bot.hand.length > 0) {
+          const flowers = bot.hand.filter(d => d.type === 'flower');
+          const skull = bot.hand.find(d => d.type === 'skull');
+          const useSkull = skull && (flowers.length === 0 || Math.random() < 0.28);
+          const chosen = useSkull ? skull : (flowers[0] || bot.hand[0]);
+          processHostAction(bot.id, { type: 'PLACE_DISC', payload: { discId: chosen.id }, actionId: genActionId() });
+          return;
+        }
+
+        if (phase === 'ACTION' && hostState.activePlayerId === bot.id) {
+          const mustBid = bot.hand.length === 0;
+          const livingCount = getLivingPlayers().length;
+          // Probabilidade de abrir aposta cresce com a quantidade de discos na mesa
+          const wantBid = mustBid || (totalTable >= livingCount + 1 && Math.random() < 0.48) || (totalTable >= livingCount + 3 && Math.random() < 0.78);
+
+          if (!wantBid && bot.hand.length > 0) {
+            const flowers = bot.hand.filter(d => d.type === 'flower');
+            const skull = bot.hand.find(d => d.type === 'skull');
+            const chooseSkull = skull && !botHasSkullInStack && (flowers.length === 0 || Math.random() < 0.24);
+            const chosen = chooseSkull ? skull : (flowers[0] || bot.hand[0]);
+            processHostAction(bot.id, { type: 'PLACE_DISC', payload: { discId: chosen.id }, actionId: genActionId() });
+            return;
+          }
+
+          // Iniciar aposta plausível (com blefe ocasional mesmo tendo caveira na própria pilha)
+          let safeCap = botHasSkullInStack ? (Math.random() < 0.16 ? 2 : 1) : Math.max(1, Math.min(totalTable, bot.stack.length + Math.floor(Math.random() * 2) + 1));
+          if (mustBid && botHasSkullInStack) safeCap = Math.min(totalTable, 1);
+          const bidAmount = Math.max(1, Math.min(totalTable, safeCap));
+          processHostAction(bot.id, { type: 'PLACE_BID', payload: { amount: bidAmount }, actionId: genActionId() });
+          return;
+        }
+
+        if (phase === 'BIDDING' && hostState.activePlayerId === bot.id && !bot.hasPassed) {
+          // Estima teto confortável de aposta
+          const livingOpponents = getLivingPlayers().filter(p => p.id !== bot.id).length;
+          const ownSafe = botHasSkullInStack ? 0 : bot.stack.length;
+          const comfortMax = botHasSkullInStack
+            ? (Math.random() < 0.14 ? Math.min(totalTable, 2) : 0)
+            : Math.min(totalTable, ownSafe + Math.max(1, Math.round(livingOpponents * 0.9)));
+
+          if (hostState.currentBid < comfortMax && Math.random() < 0.75) {
+            const nextBid = Math.min(totalTable, hostState.currentBid + 1);
+            processHostAction(bot.id, { type: 'PLACE_BID', payload: { amount: nextBid }, actionId: genActionId() });
+          } else {
+            processHostAction(bot.id, { type: 'PASS_BID', payload: {}, actionId: genActionId() });
+          }
+          return;
+        }
+
+        if (phase === 'REVEALING' && hostState.highestBidderId === bot.id) {
+          // Regra obrigatória: própria pilha primeiro!
+          const hasOwnUnrevealed = bot.stack.some(d => !d.revealed);
+          if (hasOwnUnrevealed) {
+            processHostAction(bot.id, { type: 'REVEAL_DISC', payload: { targetPlayerId: bot.id }, actionId: genActionId() });
+            return;
+          }
+          const opponents = getLivingPlayers().filter(p => p.id !== bot.id && p.stack.some(d => !d.revealed));
+          if (opponents.length > 0) {
+            // Prefere oponentes com pilhas menores/menos suspeitas ou que ainda não têm pontos
+            opponents.sort((a, b) => a.stack.filter(d => !d.revealed).length - b.stack.filter(d => !d.revealed).length);
+            const pick = Math.random() < 0.65 ? opponents[0] : opponents[Math.floor(Math.random() * opponents.length)];
+            processHostAction(bot.id, { type: 'REVEAL_DISC', payload: { targetPlayerId: pick.id }, actionId: genActionId() });
+          }
+          return;
+        }
+
+        if (phase === 'PENALTY' && hostState.penalty) {
+          const pen = hostState.penalty;
+          let pickIdx = Math.floor(Math.random() * pen.pool.length);
+          if (pen.isSelfSkull) {
+            const flowerIndices = pen.pool
+              .map((d, i) => (d.type === 'flower' ? i : -1))
+              .filter(i => i !== -1);
+            if (flowerIndices.length >= 2) {
+              pickIdx = flowerIndices[0]; // Preserva a caveira para continuar perigoso
+            }
+          }
+          processHostAction(bot.id, { type: 'PENALTY_DISCARD', payload: { poolIndex: pickIdx }, actionId: genActionId() });
+          return;
+        }
+
+        if (phase === 'CHOOSE_NEXT_STARTER' && hostState.chooseStarterById === bot.id) {
+          const living = getLivingPlayers();
+          if (living.length > 0) {
+            const pick = living[Math.floor(Math.random() * living.length)];
+            processHostAction(bot.id, { type: 'CHOOSE_NEXT_STARTER', payload: { targetPlayerId: pick.id }, actionId: genActionId() });
+          }
+        }
+      }
+
+      // =========================================================================
+      // 8. CAMADA DE REDE PEERJS P2P & RESILIÊNCIA MOBILE
+      // =========================================================================
+      function destroyNetwork() {
+        clearAllTimers();
+        if (heartbeatInterval) {
+          clearInterval(heartbeatInterval);
+          heartbeatInterval = null;
+        }
+        if (hostConnection) {
+          try { hostConnection.close(); } catch (_) {}
+          hostConnection = null;
+        }
+        for (const conn of clientConnections.values()) {
+          try { conn.close(); } catch (_) {}
+        }
+        clientConnections.clear();
+        if (peer) {
+          try { peer.destroy(); } catch (_) {}
+          peer = null;
+        }
+      }
+
+      function saveProfileInputs() {
+        const nickEl = document.getElementById('nick-input');
+        if (nickEl) {
+          appState.nickname = nickEl.value.trim().slice(0, 16);
+        }
+        if (!appState.nickname) {
+          appState.nickname = 'Jogador';
+        }
+        localStorage.setItem(STORAGE_KEYS.NICKNAME, appState.nickname);
+        localStorage.setItem(STORAGE_KEYS.TRIBE, appState.tribe);
+      }
+
+      function createRoomAsHost(attempt = 0) {
+        saveProfileInputs();
+        destroyNetwork();
+
+        const roomCode = generateRoomCode();
+        appState.roomCode = roomCode;
+        appState.isHost = true;
+        appState.connStatus = 'CONNECTING';
+        appState.hostDisconnectBanner = false;
+        hostState = createInitialHostState(roomCode, appState.nickname, appState.tribe);
+        appState.screen = 'LOBBY';
+        applyReceivedState(sanitizeStateFor(myPlayerId));
+
+        try {
+          peer = new Peer(PEER_PREFIX + roomCode, PEER_CONFIG);
+        } catch (err) {
+          showToast('Modo offline: PeerJS indisponível, jogue com Bots.', 'gold');
+          appState.connStatus = 'DISCONNECTED';
+          render();
+          return;
+        }
+
+        peer.on('open', () => {
+          appState.connStatus = 'CONNECTED';
+          startHeartbeatLoop();
+          render();
+        });
+
+        peer.on('connection', conn => {
+          setupHostIncomingConnection(conn);
+        });
+
+        peer.on('disconnected', () => {
+          appState.connStatus = 'RECONNECTING';
+          render();
+          try { peer.reconnect(); } catch (_) {}
+        });
+
+        peer.on('error', err => {
+          if (err && err.type === 'unavailable-id' && attempt < 3) {
+            createRoomAsHost(attempt + 1);
+            return;
+          }
+          showToast('Falha na conexão da sala (' + (err?.type || 'rede') + ').', 'error');
+        });
+      }
+
+      function setupHostIncomingConnection(conn) {
+        let boundPlayerId = null;
+
+        conn.on('data', msg => {
+          if (!msg || typeof msg !== 'object') return;
+
+          if (msg.type === 'JOIN') {
+            const pid = String(msg.playerId || '').slice(0, 40);
+            if (!pid) return;
+            const nick = String(msg.nickname || 'Jogador').trim().slice(0, 16) || 'Jogador';
+            const reqTribe = TRIBES.some(t => t.id === msg.tribe) ? msg.tribe : TRIBES[0].id;
+
+            let existing = hostState.players.find(p => p.id === pid);
+            if (existing) {
+              // Reconexão do jogador existente
+              existing.connected = true;
+              existing.lastSeen = Date.now();
+              if (hostState.phase === 'LOBBY') {
+                existing.name = nick;
+                existing.tribe = pickAvailableTribe(reqTribe, pid);
+              }
+              boundPlayerId = pid;
+              clientConnections.set(pid, conn);
+              broadcastHostState();
+              return;
+            }
+
+            if (hostState.phase !== 'LOBBY') {
+              try { conn.send({ type: 'REJECTED', reason: 'A partida já está em andamento.' }); } catch (_) {}
+              return;
+            }
+            if (hostState.players.length >= 6) {
+              try { conn.send({ type: 'REJECTED', reason: 'A mesa já está cheia (máximo 6 jogadores).' }); } catch (_) {}
+              return;
+            }
+
+            const chosenTribe = pickAvailableTribe(reqTribe, pid);
+            hostState.players.push({
+              id: pid,
+              name: nick,
+              tribe: chosenTribe,
+              isBot: false,
+              isHost: false,
+              connected: true,
+              lastSeen: Date.now(),
+              points: 0,
+              eliminated: false,
+              hand: [],
+              stack: [],
+              hasPassed: false
+            });
+            boundPlayerId = pid;
+            clientConnections.set(pid, conn);
+            hostState.lastActionText = `${nick} sentou-se à mesa.`;
+            broadcastHostState();
+            return;
+          }
+
+          if (msg.type === 'PING') {
+            if (boundPlayerId) {
+              const pl = hostState.players.find(p => p.id === boundPlayerId);
+              if (pl) {
+                pl.lastSeen = Date.now();
+                if (!pl.connected) {
+                  pl.connected = true;
+                  broadcastHostState();
+                }
+              }
+            }
+            try { conn.send({ type: 'PONG', ts: msg.ts }); } catch (_) {}
+            return;
+          }
+
+          if (msg.type === 'ACTION' && boundPlayerId) {
+            processHostAction(boundPlayerId, msg.action);
+          }
+        });
+
+        conn.on('close', () => {
+          if (!boundPlayerId || !hostState) return;
+          if (clientConnections.get(boundPlayerId) === conn) {
+            clientConnections.delete(boundPlayerId);
+          }
+          const pl = hostState.players.find(p => p.id === boundPlayerId);
+          if (pl) {
+            if (hostState.phase === 'LOBBY') {
+              hostState.players = hostState.players.filter(p => p.id !== boundPlayerId);
+              hostState.lastActionText = `${pl.name} saiu do lobby.`;
+            } else {
+              pl.connected = false;
+            }
+            broadcastHostState();
+          }
+        });
+      }
+
+      function pickAvailableTribe(preferredId, ignorePlayerId = null) {
+        const used = new Set(
+          hostState.players
+            .filter(p => p.id !== ignorePlayerId)
+            .map(p => p.tribe)
+        );
+        if (!used.has(preferredId)) return preferredId;
+        const free = TRIBES.find(t => !used.has(t.id));
+        return free ? free.id : preferredId;
+      }
+
+      function joinRoomAsClient(rawCode) {
+        const code = String(rawCode || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+        if (code.length !== 4) {
+          showToast('Digite um código de sala com 4 caracteres.', 'error');
+          return;
+        }
+        saveProfileInputs();
+        destroyNetwork();
+
+        appState.roomCode = code;
+        appState.isHost = false;
+        appState.connStatus = 'CONNECTING';
+        appState.hostDisconnectBanner = false;
+        render();
+
+        try {
+          peer = new Peer(PEER_CONFIG);
+        } catch (err) {
+          showToast('Erro ao inicializar conexão P2P.', 'error');
+          appState.connStatus = 'DISCONNECTED';
+          render();
+          return;
+        }
+
+        peer.on('open', () => {
+          connectToHostPeer(code);
+        });
+
+        peer.on('disconnected', () => {
+          appState.connStatus = 'RECONNECTING';
+          render();
+          try { peer.reconnect(); } catch (_) {}
+        });
+
+        peer.on('error', err => {
+          if (err && err.type === 'peer-unavailable') {
+            showToast(`Sala ${code} não encontrada ou encerrada.`, 'error');
+            leaveRoomToHome();
+            return;
+          }
+          appState.connStatus = 'RECONNECTING';
+          render();
+        });
+      }
+
+      function connectToHostPeer(code) {
+        if (!peer || peer.destroyed) return;
+        if (hostConnection) {
+          try { hostConnection.close(); } catch (_) {}
+        }
+        const conn = peer.connect(PEER_PREFIX + code, { reliable: true });
+        hostConnection = conn;
+
+        const connectTimeout = setSafeTimeout(() => {
+          if (appState.connStatus === 'CONNECTING') {
+            showToast('Tempo esgotado ao conectar à sala.', 'error');
+            leaveRoomToHome();
+          }
+        }, 12000);
+
+        conn.on('open', () => {
+          clearTimeout(connectTimeout);
+          activeTimers.delete(connectTimeout);
+          appState.connStatus = 'CONNECTED';
+          conn.send({
+            type: 'JOIN',
+            playerId: myPlayerId,
+            nickname: appState.nickname,
+            tribe: appState.tribe
+          });
+          startHeartbeatLoop();
+          render();
+        });
+
+        conn.on('data', msg => {
+          if (!msg || typeof msg !== 'object') return;
+          if (msg.type === 'STATE') {
+            applyReceivedState(msg.state);
+          } else if (msg.type === 'REACTION') {
+            pushReactionBubble(msg.playerId, msg.emoji);
+          } else if (msg.type === 'REJECTED') {
+            showToast(msg.reason || 'Não foi possível entrar na sala.', 'error');
+            leaveRoomToHome();
+          } else if (msg.type === 'PONG') {
+            if (appState.connStatus !== 'CONNECTED') {
+              appState.connStatus = 'CONNECTED';
+              render();
+            }
+          }
+        });
+
+        conn.on('close', () => {
+          if (appState.screen !== 'HOME' && !appState.isHost) {
+            appState.connStatus = 'DISCONNECTED';
+            appState.hostDisconnectBanner = true;
+            render();
+          }
+        });
+
+        conn.on('error', () => {
+          if (appState.screen !== 'HOME' && !appState.isHost) {
+            appState.connStatus = 'RECONNECTING';
+            render();
+          }
+        });
+      }
+
+      function startHeartbeatLoop() {
+        if (heartbeatInterval) clearInterval(heartbeatInterval);
+        heartbeatInterval = setInterval(() => {
+          if (appState.isHost && hostState) {
+            const now = Date.now();
+            let changed = false;
+            for (const p of hostState.players) {
+              if (!p.isBot && !p.isHost && p.connected && now - p.lastSeen > 12000) {
+                p.connected = false;
+                changed = true;
+              }
+            }
+            if (changed) broadcastHostState();
+            return;
+          }
+          if (!appState.isHost && hostConnection && hostConnection.open) {
+            try {
+              hostConnection.send({ type: 'PING', ts: Date.now() });
+            } catch (_) {}
+          }
+        }, 4000);
+      }
+
+      // Reconexão automática ao voltar para a aba / desbloquear tela do celular
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && appState.screen !== 'HOME') {
+          if (peer && peer.disconnected && !peer.destroyed) {
+            appState.connStatus = 'RECONNECTING';
+            render();
+            try { peer.reconnect(); } catch (_) {}
+          }
+          if (!appState.isHost && (!hostConnection || !hostConnection.open) && appState.roomCode) {
+            appState.connStatus = 'RECONNECTING';
+            render();
+            connectToHostPeer(appState.roomCode);
+          } else if (!appState.isHost && hostConnection && hostConnection.open) {
+            try { hostConnection.send({ type: 'PING', ts: Date.now() }); } catch (_) {}
+          }
+        }
+      });
+
+      window.addEventListener('online', () => {
+        if (appState.screen !== 'HOME' && !appState.isHost && appState.roomCode) {
+          if (peer && peer.disconnected && !peer.destroyed) {
+            try { peer.reconnect(); } catch (_) {}
+          }
+          if (!hostConnection || !hostConnection.open) {
+            connectToHostPeer(appState.roomCode);
+          }
+        }
+      });
+
+      function sendPlayerAction(type, payload = {}) {
+        const action = { type, payload, actionId: genActionId() };
+        if (appState.isHost) {
+          processHostAction(myPlayerId, action);
+          return;
+        }
+        if (hostConnection && hostConnection.open) {
+          try {
+            hostConnection.send({ type: 'ACTION', action });
+          } catch (_) {
+            showToast('Conexão instável. Tentando reconectar...', 'error');
+          }
+        } else {
+          showToast('Sem conexão com o Host.', 'error');
+        }
+      }
+
+      function broadcastReaction(playerId, emoji) {
+        pushReactionBubble(playerId, emoji);
+        for (const conn of clientConnections.values()) {
+          if (conn && conn.open) {
+            try { conn.send({ type: 'REACTION', playerId, emoji }); } catch (_) {}
+          }
+        }
+      }
+
+      function pushReactionBubble(playerId, emoji) {
+        const id = 'rx_' + Math.random().toString(36).slice(2, 8);
+        appState.reactions.push({ id, playerId, emoji, ts: Date.now() });
+        renderReactionsOverlay();
+        setTimeout(() => {
+          appState.reactions = appState.reactions.filter(r => r.id !== id);
+          renderReactionsOverlay();
+        }, 2150);
+      }
+
+      // =========================================================================
+      // 9. SINCRONIZAÇÃO DE ESTADO RECEBIDO, CLÍMAX VISUAL E SOM
+      // =========================================================================
+      function applyReceivedState(state) {
+        if (!state) return;
+        const prev = appState.viewState;
+        appState.viewState = state;
+
+        // Sincronizar tela atual com a fase do jogo
+        if (state.phase === 'LOBBY') {
+          appState.screen = 'LOBBY';
+          appState.selectedDiscId = null;
+          appState.lastRevealSeqHandled = 0;
+        } else if (state.phase === 'GAME_OVER') {
+          appState.screen = 'GAMEOVER';
+          if (!prev || prev.phase !== 'GAME_OVER') {
+            SoundEngine.gameWin();
+            haptic([40, 40, 90]);
+          }
+        } else {
+          appState.screen = 'GAME';
+        }
+
+        // Limpa seleção local se o disco selecionado já saiu da mão
+        const me = state.players.find(p => p.id === myPlayerId);
+        if (me && me.hand) {
+          if (!me.hand.some(d => d.id === appState.selectedDiscId)) {
+            appState.selectedDiscId = null;
+          }
+        }
+
+        // Ajustar rascunho de aposta dentro dos limites atuais
+        const minValid = state.phase === 'BIDDING' ? state.currentBid + 1 : 1;
+        const maxValid = Math.max(1, state.totalDiscsOnTable);
+        if (appState.bidDraft < minValid) appState.bidDraft = Math.min(minValid, maxValid);
+        if (appState.bidDraft > maxValid) appState.bidDraft = maxValid;
+
+        // Feedback sonoro para transições sutis
+        if (prev && prev.phase === 'REVEALING' && state.phase === 'ROUND_END') {
+          SoundEngine.roundWin();
+          haptic([30, 30, 50]);
+        }
+
+        // Clímax visual & 3D Flip quando um novo disco é revelado
+        if (state.lastRevealed && state.lastRevealed.seq !== appState.lastRevealSeqHandled) {
+          appState.lastRevealSeqHandled = state.lastRevealed.seq;
+          appState.revealedFlipActive = false;
+          SoundEngine.flipStart();
+          render();
+          // Dispara o flip 3D logo após o DOM montar o card não virado
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              appState.revealedFlipActive = true;
+              const flipEl = document.getElementById('spotlight-flip-card');
+              if (flipEl) flipEl.classList.add('is-flipped');
+
+              setTimeout(() => {
+                triggerRevealClimax(state.lastRevealed.type, state.revealedCount);
+              }, 360);
+            });
+          });
+          return;
+        }
+
+        render();
+      }
+
+      function triggerRevealClimax(discType, streak) {
+        const fx = document.getElementById('fx-overlay');
+        const appEl = document.getElementById('app');
+        if (!fx) return;
+
+        if (discType === 'flower') {
+          SoundEngine.flowerReveal(streak || 1);
+          haptic(25);
+          const burst = document.createElement('div');
+          burst.className = 'absolute inset-0 golden-burst';
+          fx.appendChild(burst);
+
+          const colors = ['#ffd97d', '#f59e0b', '#fb7185', '#fde68a', '#34d399'];
+          for (let i = 0; i < 16; i++) {
+            const p = document.createElement('div');
+            p.className = 'flower-particle';
+            const angle = (Math.PI * 2 * i) / 16 + (Math.random() * 0.25);
+            const dist = 70 + Math.random() * 110;
+            p.style.left = '50%';
+            p.style.top = '42%';
+            p.style.backgroundColor = colors[i % colors.length];
+            p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+            p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+            fx.appendChild(p);
+            setTimeout(() => p.remove(), 1000);
+          }
+          setTimeout(() => burst.remove(), 950);
+        } else if (discType === 'skull') {
+          SoundEngine.skullReveal();
+          haptic([90, 45, 130]);
+          if (appEl) {
+            appEl.classList.remove('animate-shake');
+            void appEl.offsetWidth;
+            appEl.classList.add('animate-shake');
+            setTimeout(() => appEl.classList.remove('animate-shake'), 600);
+          }
+          const flash = document.createElement('div');
+          flash.className = 'absolute inset-0 crimson-flash';
+          fx.appendChild(flash);
+          setTimeout(() => flash.remove(), 950);
+        }
+      }
+
+      // =========================================================================
+      // 10. AÇÕES DE LOBBY (BOTS, SUBSTITUIÇÃO, SAIR)
+      // =========================================================================
+      function addBotToLobby() {
+        if (!appState.isHost || !hostState || hostState.phase !== 'LOBBY') return;
+        if (hostState.players.length >= 6) {
+          showToast('Máximo de 6 jogadores na mesa.', 'error');
+          return;
+        }
+        const usedNames = new Set(hostState.players.map(p => p.name));
+        const usedTribes = new Set(hostState.players.map(p => p.tribe));
+        const botName = BOT_NAMES.find(n => !usedNames.has(n)) || `Bot ${hostState.players.length + 1}`;
+        const botTribe = TRIBES.find(t => !usedTribes.has(t.id))?.id || TRIBES[hostState.players.length % TRIBES.length].id;
+
+        hostState.players.push({
+          id: 'bot_' + Math.random().toString(36).slice(2, 8),
+          name: botName,
+          tribe: botTribe,
+          isBot: true,
+          isHost: false,
+          connected: true,
+          lastSeen: Date.now(),
+          points: 0,
+          eliminated: false,
+          hand: [],
+          stack: [],
+          hasPassed: false
+        });
+        SoundEngine.click();
+        hostState.lastActionText = `${botName} (Bot) entrou na mesa.`;
+        broadcastHostState();
+      }
+
+      function removeBotFromLobby(botId) {
+        if (!appState.isHost || !hostState || hostState.phase !== 'LOBBY') return;
+        hostState.players = hostState.players.filter(p => !(p.id === botId && p.isBot));
+        SoundEngine.click();
+        broadcastHostState();
+      }
+
+      function replaceDisconnectedWithBot(playerId) {
+        if (!appState.isHost || !hostState) return;
+        const p = hostState.players.find(pl => pl.id === playerId && !pl.isBot && !pl.isHost);
+        if (!p) return;
+        p.isBot = true;
+        p.connected = true;
+        p.name = `${p.name} (Bot)`;
+        const conn = clientConnections.get(playerId);
+        if (conn) {
+          try { conn.close(); } catch (_) {}
+          clientConnections.delete(playerId);
+        }
+        hostState.lastActionText = `${p.name} assumiu o assento para a partida continuar.`;
+        broadcastHostState();
+        scheduleBotCheck();
+      }
+
+      function leaveRoomToHome() {
+        destroyNetwork();
+        hostState = null;
+        appState.viewState = null;
+        appState.screen = 'HOME';
+        appState.isHost = false;
+        appState.roomCode = '';
+        appState.connStatus = 'IDLE';
+        appState.selectedDiscId = null;
+        appState.hostDisconnectBanner = false;
+        render();
+      }
+
+      // =========================================================================
+      // 11. MODAIS (COMO JOGAR & CONFIRMAÇÃO DE SAÍDA)
+      // =========================================================================
+      function openRulesModal() {
+        SoundEngine.click();
+        const modal = document.getElementById('modal-root');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        modal.innerHTML = `
+          <div class="gold-panel w-full max-w-lg max-h-[88dvh] rounded-2xl p-5 flex flex-col gap-4 overflow-hidden">
+            <div class="flex items-center justify-between border-b border-[#e6b84c]/25 pb-3">
+              <div>
+                <h2 class="font-display text-xl text-[#ffd97d] tracking-wide">Como Jogar Skull</h2>
+                <p class="text-xs text-[#e5cfa8]/80">Blefe, leitura de mesa e coragem na cantina</p>
+              </div>
+              <button id="close-rules-btn" class="w-11 h-11 rounded-full wood-btn flex items-center justify-center text-lg font-bold" aria-label="Fechar regras">✕</button>
+            </div>
+
+            <div class="overflow-y-auto custom-scroll pr-1 space-y-4 text-sm text-[#f4e4c7] leading-relaxed">
+              <div class="grid grid-cols-3 gap-2 text-center bg-black/30 rounded-xl p-3 border border-[#e6b84c]/20">
+                <div class="flex flex-col items-center gap-1.5">
+                  <div class="w-12 h-12 disc-physical">${svgDiscFlower('carmesim')}</div>
+                  <span class="text-xs font-bold text-amber-200">3 Flores</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5">
+                  <div class="w-12 h-12 disc-physical">${svgDiscSkull('carmesim')}</div>
+                  <span class="text-xs font-bold text-red-300">1 Caveira</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5">
+                  <div class="w-12 h-12 rounded-lg overflow-hidden shadow-lg">${svgPlayMat('cempasuchil', true)}</div>
+                  <span class="text-xs font-bold text-[#ffd97d]">2 Pontos = Vitória</span>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="p-3 rounded-xl bg-black/25 border border-[#e6b84c]/15">
+                  <h3 class="font-bold text-[#ffd97d] text-xs uppercase tracking-wider mb-1">1. Abertura</h3>
+                  <p class="text-xs sm:text-sm">Cada jogador recebe <strong>3 Flores e 1 Caveira</strong>. No início da rodada, todos colocam <strong>1 disco virado para baixo</strong> no próprio tapete.</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-black/25 border border-[#e6b84c]/15">
+                  <h3 class="font-bold text-[#ffd97d] text-xs uppercase tracking-wider mb-1">2. Seu Turno: Empilhar ou Apostar</h3>
+                  <p class="text-xs sm:text-sm">Na sua vez, você escolhe: <strong>colocar +1 disco</strong> da mão no topo da sua pilha OU <strong>iniciar uma aposta</strong> (quantos discos sem Caveira você garante revelar na mesa). Se sua mão acabar, você é obrigado a apostar.</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-black/25 border border-[#e6b84c]/15">
+                  <h3 class="font-bold text-[#ffd97d] text-xs uppercase tracking-wider mb-1">3. Leilão de Apostas</h3>
+                  <p class="text-xs sm:text-sm">Em sentido horário, cada jogador deve <strong>aumentar a aposta</strong> ou <strong>Passar</strong>. Quem aposta o total de discos da mesa vai direto para a revelação.</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-black/25 border border-red-400/25">
+                  <h3 class="font-bold text-amber-300 text-xs uppercase tracking-wider mb-1">4. Revelação (Regra de Ouro!)</h3>
+                  <p class="text-xs sm:text-sm">O vencedor do leilão é <strong>obrigado a revelar primeiro TODOS os discos da própria pilha</strong> (de cima para baixo). Só depois pode escolher o topo das pilhas adversárias.</p>
+                  <ul class="mt-2 space-y-1 text-xs text-[#e8d5b5] list-disc list-inside">
+                    <li><strong>Só Flores:</strong> vira o tapete e ganha <strong>+1 ponto</strong>! Com 2 pontos, vence!</li>
+                    <li><strong>Caveira de outro jogador:</strong> seus discos são embaralhados e o dono da Caveira elimina 1 às cegas.</li>
+                    <li><strong>Sua própria Caveira:</strong> você escolhe qual dos seus discos descartar permanentemente.</li>
+                    <li>Quem perder todos os discos é eliminado. O último sobrevivente também vence!</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <button id="close-rules-btn-2" class="w-full min-h-[46px] rounded-xl gold-btn font-bold text-sm tracking-wide">Entendi — Voltar para a Mesa</button>
+          </div>
+        `;
+        document.getElementById('close-rules-btn').onclick = closeModal;
+        document.getElementById('close-rules-btn-2').onclick = closeModal;
+      }
+
+      function openLeaveConfirmModal() {
+        SoundEngine.click();
+        const modal = document.getElementById('modal-root');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        modal.innerHTML = `
+          <div class="gold-panel w-full max-w-sm rounded-2xl p-5 flex flex-col gap-4 text-center">
+            <h3 class="font-display text-lg text-[#ffd97d]">Sair da Mesa?</h3>
+            <p class="text-sm text-[#e8d5b5]">
+              ${appState.isHost
+                ? 'Você é o anfitrião. Ao sair, a sala será encerrada para todos os jogadores.'
+                : 'Você sairá da sala atual e poderá voltar pelo código de convite.'}
+            </p>
+            <div class="grid grid-cols-2 gap-3">
+              <button id="cancel-leave-btn" class="min-h-[46px] rounded-xl wood-btn font-semibold text-sm">Ficar</button>
+              <button id="confirm-leave-btn" class="min-h-[46px] rounded-xl crimson-btn font-bold text-sm">Sair</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('cancel-leave-btn').onclick = closeModal;
+        document.getElementById('confirm-leave-btn').onclick = () => {
+          closeModal();
+          leaveRoomToHome();
+        };
+      }
+
+      function closeModal() {
+        const modal = document.getElementById('modal-root');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        modal.innerHTML = '';
+      }
+
+      // =========================================================================
+      // 12. RENDERIZAÇÃO DAS 4 TELAS (MOBILE-FIRST)
+      // =========================================================================
+      function renderConnBadge(status, compact = false) {
+        const cfg = {
+          CONNECTED: { dot: 'bg-emerald-400', label: 'Conectado' },
+          CONNECTING: { dot: 'bg-amber-400 animate-pulse', label: 'Conectando' },
+          RECONNECTING: { dot: 'bg-amber-400 animate-ping', label: 'Reconectando' },
+          DISCONNECTED: { dot: 'bg-red-500', label: 'Desconectado' },
+          IDLE: { dot: 'bg-stone-400', label: 'Offline' }
+        }[status] || { dot: 'bg-stone-400', label: '' };
+
+        return `
+          <span title="${cfg.label}" aria-label="${cfg.label}" class="inline-flex items-center gap-1.5 ${compact ? 'px-2 sm:px-2.5' : 'px-2.5'} py-1 rounded-full bg-black/40 border border-[#e6b84c]/25 text-[11px] font-semibold text-[#f3dfb8]">
+            <span class="w-2 h-2 rounded-full shrink-0 ${cfg.dot}"></span>
+            <span class="${compact ? 'hidden sm:inline' : ''}">${cfg.label}</span>
+          </span>
+        `;
+      }
+
+      function renderMuteIcon(muted) {
+        return muted
+          ? `<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
+          : `<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+      }
+
+      function render() {
+        const root = document.getElementById('app');
+        if (!root) return;
+
+        if (appState.screen === 'HOME') {
+          renderHomeScreen(root);
+        } else if (appState.screen === 'LOBBY') {
+          renderLobbyScreen(root);
+        } else if (appState.screen === 'GAME') {
+          renderGameScreen(root);
+        } else if (appState.screen === 'GAMEOVER') {
+          renderGameOverScreen(root);
+        }
+      }
+
+      // -------------------------------------------------------------------------
+      // TELA 1: INÍCIO
+      // -------------------------------------------------------------------------
+      function renderHomeScreen(root) {
+        const selectedTribe = getTribe(appState.tribe);
+        root.innerHTML = `
+          <div class="w-full h-full flex flex-col safe-top safe-bottom px-4 py-3 overflow-y-auto custom-scroll">
+            <div class="flex items-center justify-between max-w-md w-full mx-auto mb-1">
+              <span class="text-[11px] uppercase tracking-[0.2em] text-[#e6b84c]/80 font-bold">Edição de Colecionador</span>
+              <div class="flex items-center gap-2">
+                <button id="btn-home-rules" class="min-w-[44px] min-h-[44px] px-3 rounded-xl wood-btn text-xs font-bold flex items-center gap-1.5">
+                  <span class="text-[#ffd97d]">?</span> Regras
+                </button>
+                <button id="btn-home-mute" class="w-11 h-11 rounded-xl wood-btn flex items-center justify-center text-[#ffd97d]" aria-label="Alternar som">
+                  ${renderMuteIcon(SoundEngine.muted)}
+                </button>
+              </div>
+            </div>
+
+            <div class="my-auto w-full max-w-md mx-auto gold-panel rounded-3xl p-5 sm:p-6 flex flex-col gap-4">
+              <div class="text-center space-y-1">
+                ${svgMainCrest()}
+                <h1 class="font-display text-3xl sm:text-4xl font-black tracking-[0.14em] text-[#ffd97d] drop-shadow-[0_3px_6px_rgba(0,0,0,0.9)]">SKULL</h1>
+                <p class="font-serif text-xs sm:text-sm text-[#e8cfa5]/90">Flores, Caveiras &amp; Blefes na Cantina · 3 a 6 jogadores</p>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="nick-input" class="block text-xs font-bold uppercase tracking-wider text-[#e6b84c]">Seu Apelido</label>
+                <input id="nick-input" type="text" maxlength="16" placeholder="Ex.: Catrina, Diego..."
+                  value="${escapeHtml(appState.nickname)}"
+                  class="w-full min-h-[46px] px-3.5 rounded-xl bg-black/45 border border-[#e6b84c]/40 text-[#fdf6e7] placeholder-[#a88a64] text-sm font-semibold focus:outline-none focus:border-[#ffd97d]" />
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#e6b84c]">Escolha sua Tribo</span>
+                  <span class="text-xs font-semibold text-[#ffe8b3]">${escapeHtml(selectedTribe.name)}</span>
+                </div>
+                <div class="grid grid-cols-6 gap-2">
+                  ${TRIBES.map(t => {
+                    const active = t.id === appState.tribe;
+                    return `
+                      <button type="button" data-tribe-pick="${t.id}"
+                        class="relative aspect-square rounded-full p-0.5 transition-transform ${active ? 'scale-110 ring-2 ring-[#ffd97d] shadow-[0_0_16px_rgba(255,217,125,0.6)]' : 'opacity-75 hover:opacity-100'}"
+                        title="${escapeHtml(t.name)}">
+                        ${svgTribeEmblem(t.id)}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <button id="btn-create-room" class="w-full min-h-[50px] rounded-2xl gold-btn font-display text-base font-bold tracking-wider">
+                Criar Sala
+              </button>
+
+              <div class="relative flex items-center py-0.5">
+                <div class="flex-grow border-t border-[#e6b84c]/25"></div>
+                <span class="mx-3 text-[11px] uppercase tracking-widest text-[#d4b78c]">ou entre com código</span>
+                <div class="flex-grow border-t border-[#e6b84c]/25"></div>
+              </div>
+
+              <div class="flex gap-2">
+                <input id="room-code-input" type="text" maxlength="4" autocapitalize="characters" autocomplete="off"
+                  placeholder="CÓDIGO"
+                  value="${escapeHtml(appState.roomInput)}"
+                  class="w-36 sm:w-40 min-h-[48px] px-2 rounded-xl bg-black/50 border border-[#e6b84c]/40 text-center font-display text-base sm:text-lg tracking-[0.12em] text-[#ffd97d] uppercase placeholder-[#8d704d] focus:outline-none focus:border-[#ffd97d]" />
+                <button id="btn-join-room" class="flex-1 min-h-[48px] rounded-xl wood-btn font-bold text-sm tracking-wide">
+                  Entrar na Sala
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('btn-home-rules').onclick = openRulesModal;
+        document.getElementById('btn-home-mute').onclick = () => {
+          SoundEngine.toggleMute();
+          render();
+        };
+
+        const nickEl = document.getElementById('nick-input');
+        nickEl.oninput = () => {
+          appState.nickname = nickEl.value;
+        };
+
+        const roomEl = document.getElementById('room-code-input');
+        roomEl.oninput = () => {
+          roomEl.value = roomEl.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+          appState.roomInput = roomEl.value;
+        };
+
+        root.querySelectorAll('[data-tribe-pick]').forEach(btn => {
+          btn.onclick = () => {
+            SoundEngine.click();
+            appState.tribe = btn.getAttribute('data-tribe-pick');
+            localStorage.setItem(STORAGE_KEYS.TRIBE, appState.tribe);
+            render();
+          };
+        });
+
+        document.getElementById('btn-create-room').onclick = () => {
+          SoundEngine.unlock();
+          SoundEngine.click();
+          createRoomAsHost(0);
+        };
+
+        document.getElementById('btn-join-room').onclick = () => {
+          SoundEngine.unlock();
+          SoundEngine.click();
+          joinRoomAsClient(roomEl.value);
+        };
+      }
+
+      // -------------------------------------------------------------------------
+      // TELA 2: SALA DE ESPERA (LOBBY)
+      // -------------------------------------------------------------------------
+      function renderLobbyScreen(root) {
+        const s = appState.viewState;
+        const players = s ? s.players : [];
+        const canStart = appState.isHost && players.length >= 3 && players.length <= 6;
+
+        root.innerHTML = `
+          <div class="w-full h-full flex flex-col safe-top safe-bottom px-4 py-3 overflow-hidden">
+            <div class="flex items-center justify-between max-w-lg w-full mx-auto mb-2 shrink-0">
+              <button id="btn-lobby-leave" class="min-w-[44px] min-h-[44px] px-3 rounded-xl wood-btn text-xs font-bold">← Sair</button>
+              ${renderConnBadge(appState.connStatus)}
+              <div class="flex items-center gap-1.5">
+                <button id="btn-lobby-rules" class="w-11 h-11 rounded-xl wood-btn text-sm font-bold text-[#ffd97d]">?</button>
+                <button id="btn-lobby-mute" class="w-11 h-11 rounded-xl wood-btn flex items-center justify-center text-[#ffd97d]">${renderMuteIcon(SoundEngine.muted)}</button>
+              </div>
+            </div>
+
+            <div class="flex-1 max-w-lg w-full mx-auto gold-panel rounded-3xl p-4 sm:p-5 flex flex-col gap-3.5 overflow-hidden">
+              <!-- Cartão de Código da Sala -->
+              <div class="rounded-2xl bg-black/40 border border-[#e6b84c]/35 p-3.5 text-center space-y-2 shrink-0">
+                <span class="text-[11px] uppercase tracking-[0.2em] text-[#d8bc8f] font-bold">Código da Mesa</span>
+                <div class="font-display text-3xl sm:text-4xl font-black tracking-[0.28em] text-[#ffd97d]">${escapeHtml(appState.roomCode)}</div>
+                <button id="btn-copy-invite" class="w-full min-h-[44px] rounded-xl wood-btn text-xs sm:text-sm font-bold text-[#ffe5a3]">
+                  Copiar Link de Convite
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between px-1 shrink-0">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#e6b84c]">Jogadores (${players.length}/6)</span>
+                <span class="text-[11px] text-[#d8bc8f]">Mínimo 3 para iniciar</span>
+              </div>
+
+              <div class="flex-1 overflow-y-auto custom-scroll space-y-2 pr-0.5">
+                ${players.map(p => {
+                  const t = getTribe(p.tribe);
+                  const isMe = p.id === myPlayerId;
+                  return `
+                    <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-black/35 border ${isMe ? 'border-[#ffd97d]/60' : 'border-[#e6b84c]/20'}">
+                      <div class="w-11 h-11 shrink-0 disc-physical">${svgTribeEmblem(p.tribe)}</div>
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-1.5">
+                          <span class="font-bold text-sm text-[#fdf6e7] truncate">${escapeHtml(p.name)}</span>
+                          ${isMe ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200 font-bold">Você</span>' : ''}
+                          ${p.isHost ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#e6b84c]/25 text-[#ffd97d] font-bold">Host</span>' : ''}
+                          ${p.isBot ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-teal-500/20 text-teal-200 font-bold">Bot</span>' : ''}
+                        </div>
+                        <div class="text-[11px] text-[#cbb089]">${escapeHtml(t.name)}</div>
+                      </div>
+                      ${appState.isHost && p.isBot ? `
+                        <button data-remove-bot="${p.id}" class="min-w-[44px] min-h-[44px] rounded-xl crimson-btn text-xs font-bold px-2.5" title="Remover Bot">✕</button>
+                      ` : `
+                        <span class="w-2.5 h-2.5 rounded-full mr-2 ${p.connected ? 'bg-emerald-400' : 'bg-red-500'}"></span>
+                      `}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              ${appState.isHost ? `
+                <div class="grid grid-cols-2 gap-2.5 pt-1 shrink-0">
+                  <button id="btn-add-bot" ${players.length >= 6 ? 'disabled' : ''} class="min-h-[48px] rounded-2xl wood-btn font-bold text-sm">
+                    + Adicionar Bot
+                  </button>
+                  <button id="btn-start-game" ${canStart ? '' : 'disabled'} class="min-h-[48px] rounded-2xl gold-btn font-display font-bold text-sm tracking-wide">
+                    Iniciar Jogo
+                  </button>
+                </div>
+              ` : `
+                <div class="text-center py-2.5 rounded-xl bg-black/30 border border-[#e6b84c]/20 text-xs sm:text-sm text-[#f3dfb8] shrink-0">
+                  ${appState.hostDisconnectBanner
+                    ? 'A conexão com o anfitrião foi perdida.'
+                    : 'Aguardando o anfitrião iniciar a partida...'}
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+
+        document.getElementById('btn-lobby-leave').onclick = openLeaveConfirmModal;
+        document.getElementById('btn-lobby-rules').onclick = openRulesModal;
+        document.getElementById('btn-lobby-mute').onclick = () => {
+          SoundEngine.toggleMute();
+          render();
+        };
+
+        document.getElementById('btn-copy-invite').onclick = async () => {
+          const url = buildInviteUrl(appState.roomCode);
+          SoundEngine.click();
+          try {
+            await navigator.clipboard.writeText(url);
+            showToast('Link de convite copiado!', 'success');
+          } catch (_) {
+            showToast(`Código: ${appState.roomCode}`, 'gold');
+          }
+        };
+
+        if (appState.isHost) {
+          const addBtn = document.getElementById('btn-add-bot');
+          if (addBtn) addBtn.onclick = addBotToLobby;
+          const startBtn = document.getElementById('btn-start-game');
+          if (startBtn) startBtn.onclick = () => {
+            SoundEngine.click();
+            sendPlayerAction('START_GAME');
+          };
+          root.querySelectorAll('[data-remove-bot]').forEach(btn => {
+            btn.onclick = () => removeBotFromLobby(btn.getAttribute('data-remove-bot'));
+          });
+        }
+      }
+
+      // -------------------------------------------------------------------------
+      // TELA 3: PARTIDA (100DVH MOBILE-FIRST)
+      // -------------------------------------------------------------------------
+      function renderStackVisual(player, isMe, canClickToReveal, mustRevealOwnFirst) {
+        const count = player.stack.length;
+        const sizeClass = isMe ? 'w-14 h-14 sm:w-16 sm:h-16' : 'w-11 h-11 sm:w-14 sm:h-14';
+        if (count === 0) {
+          return `<div class="${sizeClass} rounded-full border border-dashed border-[#ffd97d]/30 flex items-center justify-center text-[10px] text-[#d6ba8d]/60">Vazio</div>`;
+        }
+
+        const topDisc = player.stack[count - 1];
+        const allRevealed = player.stack.every(d => d.revealed);
+        const hiddenLayers = Math.min(count - 1, 3);
+        let layersHtml = '';
+        for (let i = hiddenLayers; i >= 1; i--) {
+          const offset = i * 3;
+          layersHtml += `
+            <div class="disc-stack-layer ${sizeClass} bg-[#2b1209] border border-[#c98f2b]/70 shadow-md"
+                 style="transform: translateY(${offset}px);"></div>
+          `;
+        }
+
+        // Topo visível: se já foi revelado, mostra Flor/Caveira. Senão, mostra o verso da tribo (ou miniatura discreta se for sua própria pilha)
+        const faceSvg = topDisc.revealed
+          ? (topDisc.type === 'skull' ? svgDiscSkull(player.tribe) : svgDiscFlower(player.tribe))
+          : svgDiscBack(player.tribe);
+
+        const unrevealedCount = player.stack.filter(d => !d.revealed).length;
+
+        return `
+          <div class="relative inline-flex items-center justify-center ${sizeClass} ${canClickToReveal ? 'cursor-pointer hover:scale-105 active:scale-95 transition-transform' : ''}"
+               ${canClickToReveal ? `data-reveal-target="${player.id}"` : ''}>
+            ${layersHtml}
+            <div class="relative z-10 ${sizeClass} disc-physical ${canClickToReveal ? 'ring-2 ring-[#ffd97d] animate-pulse' : ''} ${mustRevealOwnFirst ? 'opacity-55' : ''}">
+              ${faceSvg}
+            </div>
+            <span class="absolute -top-1.5 -right-1.5 z-20 min-w-[20px] h-5 px-1 rounded-full bg-[#1b0a05] border border-[#ffd97d] text-[10px] font-extrabold text-[#ffd97d] flex items-center justify-center shadow">
+              ${allRevealed ? '✓' : unrevealedCount + '/' + count}
+            </span>
+          </div>
+        `;
+      }
+
+      function renderSpotlightCenter(s) {
+        // Durante revelação, mostra o disco sendo virado em 3D!
+        if (s.lastRevealed && (s.phase === 'REVEALING' || s.revealAnimating)) {
+          const lr = s.lastRevealed;
+          const target = s.players.find(p => p.id === lr.targetId);
+          const tribeId = target ? target.tribe : TRIBES[0].id;
+          const frontSvg = lr.type === 'skull' ? svgDiscSkull(tribeId) : svgDiscFlower(tribeId);
+          const backSvg = svgDiscBack(tribeId);
+          const flippedClass = appState.revealedFlipActive ? 'is-flipped' : '';
+
+          return `
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="flip-scene w-20 h-20 sm:w-24 sm:h-24">
+                <div id="spotlight-flip-card" class="flip-card ${flippedClass}">
+                  <div class="flip-face disc-physical">${backSvg}</div>
+                  <div class="flip-face flip-front disc-physical">${frontSvg}</div>
+                </div>
+              </div>
+              <div class="px-3 py-1 rounded-full bg-black/65 border border-[#e6b84c]/50 text-[11px] font-bold text-[#ffd97d]">
+                Revelados: ${s.revealedCount} / ${s.currentBid}
+              </div>
+            </div>
+          `;
+        }
+
+        // Medalhão central padrão da mesa
+        return `
+          <div class="flex flex-col items-center gap-1.5 px-3 py-2 rounded-2xl bg-black/45 border border-[#e6b84c]/30 backdrop-blur-sm max-w-[260px] text-center shadow-lg">
+            ${s.currentBid > 0 ? `
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] uppercase tracking-wider text-[#d9be91] font-bold">Aposta</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#e6b84c] text-[#1c0904] font-display font-black text-sm">${s.currentBid}</span>
+                <span class="text-[11px] text-[#e8cfa5]">/ ${s.totalDiscsOnTable} na mesa</span>
+              </div>
+            ` : `
+              <div class="text-xs font-bold text-[#ffd97d]">
+                Rodada ${s.roundNumber} · ${s.totalDiscsOnTable} disco${s.totalDiscsOnTable === 1 ? '' : 's'} na mesa
+              </div>
+            `}
+            <div class="text-[11px] leading-snug text-[#f4e4c7]/90 line-clamp-2">${escapeHtml(s.lastActionText)}</div>
+          </div>
+        `;
+      }
+
+      function renderGameScreen(root) {
+        const s = appState.viewState;
+        if (!s) return;
+
+        const me = s.players.find(p => p.id === myPlayerId) || s.players[0];
+        const myIndex = s.players.findIndex(p => p.id === me.id);
+        // Ordena oponentes em sentido horário a partir de mim
+        const opponents = [];
+        for (let i = 1; i < s.players.length; i++) {
+          opponents.push(s.players[(myIndex + i) % s.players.length]);
+        }
+
+        const isMyTurn = (s.phase === 'OPENING' && !me.eliminated && me.stack.length === 0) ||
+                         (['ACTION', 'BIDDING'].includes(s.phase) && s.activePlayerId === me.id) ||
+                         (s.phase === 'REVEALING' && s.highestBidderId === me.id);
+
+        const phaseLabelMap = {
+          OPENING: 'Fase 1: Disco Inicial',
+          ACTION: 'Fase 2: Empilhar ou Apostar',
+          BIDDING: 'Fase 3: Leilão de Apostas',
+          REVEALING: 'Fase 4: Revelação',
+          PENALTY: 'Penalidade: Descartar Disco',
+          CHOOSE_NEXT_STARTER: 'Escolha do Próximo Inicial',
+          ROUND_END: 'Fim da Rodada'
+        };
+
+        const activePlayer = s.players.find(p => p.id === s.activePlayerId);
+        const turnText = s.phase === 'OPENING'
+          ? (me.stack.length === 0 && !me.eliminated ? 'Sua vez: coloque 1 disco' : 'Aguardando todos abrirem...')
+          : (s.phase === 'REVEALING'
+              ? (s.highestBidderId === me.id ? 'Sua vez de revelar!' : `${s.players.find(p => p.id === s.highestBidderId)?.name || ''} revelando...`)
+              : (activePlayer ? (activePlayer.id === me.id ? 'SUA VEZ!' : `Vez de ${activePlayer.name}`) : ''));
+
+        const meHasOwnUnrevealed = s.phase === 'REVEALING' && s.highestBidderId === me.id && me.stack.some(d => !d.revealed);
+        const canRevealNow = s.phase === 'REVEALING' && s.highestBidderId === me.id && !s.revealAnimating;
+
+        root.innerHTML = `
+          <div class="w-full h-[100dvh] flex flex-col safe-top safe-bottom overflow-hidden relative">
+            <!-- Barra Superior Compacta -->
+            <header class="shrink-0 px-2 pt-1.5 pb-1 flex items-center justify-between gap-1.5 bg-black/35 border-b border-[#e6b84c]/20 z-20">
+              <div class="shrink-0 flex items-center gap-1.5">
+                ${renderConnBadge(appState.connStatus, true)}
+                <div class="hidden sm:block text-[11px] font-bold text-[#d8bc8f] truncate">Sala ${escapeHtml(s.roomCode)}</div>
+              </div>
+
+              <div class="flex-1 min-w-0 flex flex-col items-center overflow-hidden px-1">
+                <span class="w-full text-center text-[10px] uppercase tracking-wider text-[#d8bc8f] font-semibold truncate">${phaseLabelMap[s.phase] || ''}</span>
+                <span class="w-full text-center text-xs font-extrabold ${isMyTurn ? 'text-[#ffd97d]' : 'text-[#f3dfb8]'} truncate">${escapeHtml(turnText)}</span>
+              </div>
+
+              <div class="shrink-0 flex items-center gap-1">
+                <button id="btn-game-rules" class="w-11 h-11 rounded-xl wood-btn text-sm font-bold text-[#ffd97d]" aria-label="Regras">?</button>
+                <button id="btn-game-mute" class="w-11 h-11 rounded-xl wood-btn flex items-center justify-center text-[#ffd97d]" aria-label="Som">${renderMuteIcon(SoundEngine.muted)}</button>
+                <button id="btn-game-leave" class="w-11 h-11 rounded-xl wood-btn text-xs font-bold" aria-label="Sair">✕</button>
+              </div>
+            </header>
+
+            <!-- Aviso privado (ex: qual disco perdeu ocultamente) -->
+            ${s.privateNotice ? `
+              <div class="shrink-0 mx-auto mt-1 px-3 py-1 rounded-full bg-red-950/90 border border-red-400/50 text-[11px] font-bold text-red-200 z-20">
+                ${escapeHtml(s.privateNotice)}
+              </div>
+            ` : ''}
+
+            <!-- Área Central da Mesa (Oponentes + Centro + Meu Tapete) -->
+            <main class="flex-1 min-h-0 flex flex-col justify-between px-2 py-1.5 relative">
+              <!-- Oponentes no Arco Superior -->
+              <div class="grid ${opponents.length <= 2 ? 'grid-cols-2 max-w-md' : opponents.length === 3 ? 'grid-cols-3 max-w-xl' : 'grid-cols-3 sm:grid-cols-5 max-w-2xl'} gap-1.5 sm:gap-2.5 w-full mx-auto items-start z-10">
+                ${opponents.map(op => {
+                  const isTurn = (s.phase === 'OPENING' && !op.eliminated && op.stack.length === 0) ||
+                                 (['ACTION', 'BIDDING'].includes(s.phase) && s.activePlayerId === op.id) ||
+                                 (s.phase === 'REVEALING' && s.highestBidderId === op.id);
+                  const opCanBeRevealed = canRevealNow && !meHasOwnUnrevealed && !op.eliminated && op.stack.some(d => !d.revealed);
+                  const blockedBecauseOwnFirst = canRevealNow && meHasOwnUnrevealed && !op.eliminated && op.stack.some(d => !d.revealed);
+                  const stallDisconnected = appState.isHost && !op.isBot && !op.connected && !op.eliminated;
+
+                  return `
+                    <div data-seat-id="${op.id}" class="relative flex flex-col items-center p-1.5 rounded-2xl bg-black/35 border ${isTurn ? 'border-[#ffd97d] active-turn-ring' : 'border-[#e6b84c]/20'} ${op.eliminated ? 'opacity-40 grayscale' : ''} transition-all">
+                      <!-- Nome & Status -->
+                      <div class="flex items-center gap-1 w-full justify-center">
+                        <span class="w-1.5 h-1.5 rounded-full shrink-0 ${op.connected ? 'bg-emerald-400' : 'bg-red-500'}"></span>
+                        <span class="text-[11px] font-bold text-[#fdf6e7] truncate max-w-[80px]">${escapeHtml(op.name)}</span>
+                        ${op.points > 0 ? '<span class="text-[10px] px-1 rounded bg-amber-400/25 text-[#ffd97d] font-black">★1</span>' : ''}
+                      </div>
+
+                      <!-- Tapete Quadrado + Pilha Empilhada -->
+                      <div class="relative mt-1 flex items-center justify-center">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shadow-lg">
+                          ${svgPlayMat(op.tribe, op.points >= 1)}
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                          ${op.eliminated
+                            ? `<span class="px-1.5 py-0.5 rounded bg-black/80 text-[9px] font-bold text-red-300 border border-red-400/40">Eliminado</span>`
+                            : renderStackVisual(op, false, opCanBeRevealed, blockedBecauseOwnFirst)}
+                        </div>
+                      </div>
+
+                      <!-- Mão restante + Passou -->
+                      <div class="mt-1 flex items-center gap-1.5 text-[10px] text-[#d8bc8f]">
+                        <span>Mão: <strong class="text-[#ffe7a3]">${op.handCount}</strong></span>
+                        ${op.hasPassed && s.phase === 'BIDDING' ? '<span class="px-1 rounded bg-red-900/70 text-red-200 font-bold">Passou</span>' : ''}
+                      </div>
+
+                      ${stallDisconnected ? `
+                        <button data-replace-bot="${op.id}" class="mt-1 px-2 py-0.5 rounded bg-amber-600/80 text-[10px] font-bold text-white">
+                          Substituir por Bot
+                        </button>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Centro da Mesa: Spotlight 3D ou Placar da Aposta -->
+              <div class="my-auto flex flex-col items-center justify-center z-10 py-1">
+                ${renderSpotlightCenter(s)}
+                ${meHasOwnUnrevealed ? `
+                  <div class="mt-1.5 px-3 py-1 rounded-full bg-amber-500/25 border border-[#ffd97d] text-[11px] font-bold text-[#ffe9ad] animate-pulse">
+                    Revele sua própria pilha primeiro!
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- Meu Tapete em Destaque na Base da Mesa -->
+              <div data-seat-id="${me.id}" class="flex items-center justify-center gap-3.5 pb-1 z-10">
+                <div class="relative p-1.5 rounded-2xl bg-black/35 border ${isMyTurn ? 'border-[#ffd97d] active-turn-ring' : 'border-[#e6b84c]/25'} ${me.eliminated ? 'opacity-50 grayscale' : ''}">
+                  <div class="relative flex items-center justify-center">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden shadow-xl">
+                      ${svgPlayMat(me.tribe, me.points >= 1)}
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                      ${me.eliminated
+                        ? `<span class="px-2 py-0.5 rounded bg-black/85 text-[10px] font-bold text-red-300 border border-red-400/40">Eliminado</span>`
+                        : renderStackVisual(me, true, canRevealNow && meHasOwnUnrevealed, false)}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1 text-xs">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-bold text-sm text-[#ffd97d]">${escapeHtml(me.name)}</span>
+                    ${me.points > 0 ? '<span class="px-1.5 py-0.5 rounded bg-amber-400/25 text-[#ffd97d] font-black text-[11px]">★ 1 PT</span>' : ''}
+                  </div>
+                  <span class="text-[11px] text-[#e2c99f]">Discos totais: <strong>${me.totalDiscs}</strong></span>
+                  ${me.stack.length > 0 ? `
+                    <div class="flex items-center gap-1 text-[10px] text-[#d5b787]">
+                      <span>Sua pilha:</span>
+                      ${me.stack.map(d => `<span class="px-1.5 py-0.5 rounded ${d.type === 'skull' ? 'bg-red-950/90 text-red-200 border border-red-400/40' : 'bg-amber-950/80 text-amber-200 border border-amber-400/40'}">${d.type === 'skull' ? 'Caveira' : 'Flor'}${d.revealed ? ' ✓' : ''}</span>`).join('')}
+                    </div>
+                  ` : ''}
+                  <!-- Barra rápida de micro-reações -->
+                  <div class="flex items-center gap-1 mt-0.5">
+                    ${REACTIONS.map(em => `<button data-react="${em}" class="w-8 h-8 rounded-full bg-black/40 border border-[#e6b84c]/25 text-sm hover:scale-110 active:scale-95 transition-transform">${em}</button>`).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Camada de Reações Flutuantes -->
+              <div id="reactions-layer" class="pointer-events-none absolute inset-0 overflow-hidden z-30"></div>
+            </main>
+
+            <!-- Dock Inferior ao Alcance do Polegar -->
+            <footer class="shrink-0 bg-black/65 border-t border-[#e6b84c]/35 backdrop-blur-md px-3 py-2 z-20">
+              ${renderThumbDock(s, me)}
+            </footer>
+
+            <!-- Banner de Queda de Host (se cliente perder conexão) -->
+            ${appState.hostDisconnectBanner ? `
+              <div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-5">
+                <div class="gold-panel max-w-sm w-full rounded-3xl p-5 text-center space-y-4">
+                  <h3 class="font-display text-xl text-[#ffd97d]">Conexão Encerrada</h3>
+                  <p class="text-sm text-[#e8d5b5]">O anfitrião saiu da sala ou a conexão com a mesa foi interrompida.</p>
+                  <button id="btn-host-dropped-home" class="w-full min-h-[48px] rounded-2xl gold-btn font-bold text-sm">Voltar ao Início</button>
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Overlay inline para PENALTY ou CHOOSE_NEXT_STARTER -->
+            ${renderSpecialPhaseOverlay(s, me)}
+          </div>
+        `;
+
+        wireGameScreenEvents(root, s, me);
+        renderReactionsOverlay();
+      }
+
+      function renderThumbDock(s, me) {
+        if (me.eliminated) {
+          return `
+            <div class="min-h-[60px] flex items-center justify-center text-xs text-[#d6ba8d]">
+              Você foi eliminado nesta partida e está assistindo à mesa.
+            </div>
+          `;
+        }
+
+        const canPlaceOpening = s.phase === 'OPENING' && me.stack.length === 0;
+        const canPlaceAction = s.phase === 'ACTION' && s.activePlayerId === me.id && me.hand.length > 0;
+        const canPlace = canPlaceOpening || canPlaceAction;
+        const canBidAction = s.phase === 'ACTION' && s.activePlayerId === me.id;
+        const canBidBidding = s.phase === 'BIDDING' && s.activePlayerId === me.id && !me.hasPassed;
+        const canRevealOwn = s.phase === 'REVEALING' && s.highestBidderId === me.id && !s.revealAnimating && me.stack.some(d => !d.revealed);
+
+        const minBid = s.phase === 'BIDDING' ? s.currentBid + 1 : 1;
+        const maxBid = Math.max(1, s.totalDiscsOnTable);
+
+        // Discos da mão do jogador
+        const handHtml = me.hand.length > 0
+          ? me.hand.map(d => {
+              const isSelected = appState.selectedDiscId === d.id;
+              const svg = d.type === 'skull' ? svgDiscSkull(me.tribe) : svgDiscFlower(me.tribe);
+              return `
+                <button type="button" data-hand-disc="${d.id}" ${canPlace ? '' : 'disabled'}
+                  aria-label="${d.type === 'skull' ? 'Disco Caveira' : 'Disco Flor'}"
+                  class="relative w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full disc-physical transition-all ${isSelected ? '-translate-y-2.5 ring-2 ring-[#ffd97d] scale-110' : ''} ${canPlace ? 'cursor-pointer' : 'opacity-65 cursor-default'}">
+                  ${svg}
+                  ${isSelected ? '<span class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-[#ffd97d] text-[#1c0904] text-[9px] font-black whitespace-nowrap">Toque p/ pôr</span>' : ''}
+                </button>
+              `;
+            }).join('')
+          : `<span class="text-xs text-[#c8aa7e] italic px-2">Sem discos na mão</span>`;
+
+        // Controles de ação
+        let actionHtml = '';
+        if (canRevealOwn) {
+          actionHtml = `
+            <button id="btn-reveal-own-top" class="w-full min-h-[46px] rounded-xl gold-btn font-bold text-sm">
+              Revelar Minha Pilha Primeiro
+            </button>
+          `;
+        } else if (canBidAction || canBidBidding) {
+          const bidDisabled = minBid > maxBid;
+          actionHtml = `
+            <div class="flex items-center gap-1.5 w-full">
+              <button id="btn-bid-minus" ${appState.bidDraft <= minBid ? 'disabled' : ''} class="w-11 h-11 rounded-xl wood-btn font-black text-lg">−</button>
+              <div class="w-10 text-center font-display font-black text-lg text-[#ffd97d]">${appState.bidDraft}</div>
+              <button id="btn-bid-plus" ${appState.bidDraft >= maxBid ? 'disabled' : ''} class="w-11 h-11 rounded-xl wood-btn font-black text-lg">+</button>
+              <button id="btn-bid-confirm" ${bidDisabled ? 'disabled' : ''} class="flex-1 min-h-[46px] px-3 rounded-xl gold-btn font-bold text-xs sm:text-sm">
+                ${s.phase === 'BIDDING' ? 'Subir' : 'Apostar'}
+              </button>
+              ${canBidBidding ? `
+                <button id="btn-bid-pass" class="min-h-[46px] px-3.5 rounded-xl crimson-btn font-bold text-xs sm:text-sm">Passar</button>
+              ` : ''}
+            </div>
+          `;
+        } else if (canPlaceOpening) {
+          actionHtml = `<div class="text-xs font-semibold text-[#ffd97d] text-center">Toque em 1 disco da mão para abrir a rodada</div>`;
+        } else if (s.phase === 'REVEALING' && s.highestBidderId === me.id) {
+          actionHtml = `<div class="text-xs font-semibold text-[#ffd97d] text-center">Toque na pilha brilhante de um adversário para revelar</div>`;
+        } else {
+          actionHtml = `<div class="text-xs text-[#cbb089] text-center">Aguarde a jogada na mesa...</div>`;
+        }
+
+        return `
+          <div class="max-w-xl mx-auto flex flex-col gap-2">
+            <div class="flex items-center justify-center gap-2.5 min-h-[56px]">
+              ${handHtml}
+            </div>
+            <div>${actionHtml}</div>
+          </div>
+        `;
+      }
+
+      function renderSpecialPhaseOverlay(s, me) {
+        if (s.phase === 'PENALTY' && s.penalty) {
+          const pen = s.penalty;
+          const challenger = s.players.find(p => p.id === pen.challengerId);
+          const owner = s.players.find(p => p.id === pen.skullOwnerId);
+          const actorId = pen.isSelfSkull ? pen.challengerId : pen.skullOwnerId;
+          const isActor = actorId === me.id;
+
+          if (!isActor) {
+            return `
+              <div class="fixed inset-x-0 bottom-24 z-30 flex justify-center px-4 pointer-events-none">
+                <div class="gold-panel px-4 py-2.5 rounded-2xl text-xs font-bold text-[#ffd97d] text-center shadow-2xl">
+                  ${pen.isSelfSkull
+                    ? `${escapeHtml(challenger?.name)} caiu na própria caveira e escolhe 1 disco para descartar...`
+                    : `${escapeHtml(owner?.name)} está escolhendo 1 disco oculto de ${escapeHtml(challenger?.name)} para eliminar...`}
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+              <div class="gold-panel max-w-md w-full rounded-3xl p-5 text-center space-y-4">
+                <h3 class="font-display text-xl text-[#ffd97d]">
+                  ${pen.isSelfSkull ? 'Sua Própria Caveira!' : 'Caveira Encontrada!'}
+                </h3>
+                <p class="text-sm text-[#e8d5b5]">
+                  ${pen.isSelfSkull
+                    ? 'Escolha qual dos seus discos será eliminado permanentemente.'
+                    : `Escolha às cegas 1 disco de ${escapeHtml(challenger?.name)} para eliminar para sempre:`}
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-3 py-2">
+                  ${pen.pool.map(d => {
+                    const svg = (pen.isSelfSkull && d.type)
+                      ? (d.type === 'skull' ? svgDiscSkull(me.tribe) : svgDiscFlower(me.tribe))
+                      : svgDiscBack(challenger ? challenger.tribe : me.tribe);
+                    return `
+                      <button data-penalty-idx="${d.idx}" class="w-16 h-16 rounded-full disc-physical hover:scale-110 active:scale-95 transition-transform ring-2 ring-[#ffd97d]/60">
+                        ${svg}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (s.phase === 'CHOOSE_NEXT_STARTER' && s.chooseStarterById === me.id) {
+          const living = s.players.filter(p => !p.eliminated);
+          return `
+            <div class="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+              <div class="gold-panel max-w-sm w-full rounded-3xl p-5 text-center space-y-4">
+                <h3 class="font-display text-lg text-[#ffd97d]">Você foi Eliminado</h3>
+                <p class="text-sm text-[#e8d5b5]">Pela regra oficial, escolha quem iniciará a próxima rodada:</p>
+                <div class="space-y-2">
+                  ${living.map(p => `
+                    <button data-choose-starter="${p.id}" class="w-full min-h-[46px] rounded-xl wood-btn flex items-center justify-between px-4 font-bold text-sm">
+                      <span>${escapeHtml(p.name)}</span>
+                      <span class="text-xs text-[#ffd97d]">${p.points} pt</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        return '';
+      }
+
+      function wireGameScreenEvents(root, s, me) {
+        document.getElementById('btn-game-rules').onclick = openRulesModal;
+        document.getElementById('btn-game-mute').onclick = () => {
+          SoundEngine.toggleMute();
+          render();
+        };
+        document.getElementById('btn-game-leave').onclick = openLeaveConfirmModal;
+
+        const droppedBtn = document.getElementById('btn-host-dropped-home');
+        if (droppedBtn) droppedBtn.onclick = leaveRoomToHome;
+
+        // Reações flutuantes
+        root.querySelectorAll('[data-react]').forEach(btn => {
+          btn.onclick = () => {
+            const emoji = btn.getAttribute('data-react');
+            SoundEngine.click();
+            if (appState.isHost) {
+              broadcastReaction(myPlayerId, emoji);
+            } else {
+              sendPlayerAction('REACTION', { emoji });
+              pushReactionBubble(myPlayerId, emoji);
+            }
+          };
+        });
+
+        // Substituir jogador desconectado por Bot (Host)
+        root.querySelectorAll('[data-replace-bot]').forEach(btn => {
+          btn.onclick = () => replaceDisconnectedWithBot(btn.getAttribute('data-replace-bot'));
+        });
+
+        // Discos da mão (1 toque seleciona, 2º toque confirma para evitar acidente)
+        root.querySelectorAll('[data-hand-disc]').forEach(btn => {
+          btn.onclick = () => {
+            if (btn.disabled) return;
+            const discId = btn.getAttribute('data-hand-disc');
+            if (appState.selectedDiscId === discId) {
+              appState.selectedDiscId = null;
+              SoundEngine.placeDisc();
+              haptic(20);
+              sendPlayerAction('PLACE_DISC', { discId });
+            } else {
+              appState.selectedDiscId = discId;
+              SoundEngine.click();
+              render();
+            }
+          };
+        });
+
+        // Controles de aposta
+        const minBid = s.phase === 'BIDDING' ? s.currentBid + 1 : 1;
+        const maxBid = Math.max(1, s.totalDiscsOnTable);
+        const minusBtn = document.getElementById('btn-bid-minus');
+        const plusBtn = document.getElementById('btn-bid-plus');
+        const confirmBidBtn = document.getElementById('btn-bid-confirm');
+        const passBtn = document.getElementById('btn-bid-pass');
+
+        if (minusBtn) minusBtn.onclick = () => {
+          if (appState.bidDraft > minBid) {
+            appState.bidDraft -= 1;
+            SoundEngine.click();
+            render();
+          }
+        };
+        if (plusBtn) plusBtn.onclick = () => {
+          if (appState.bidDraft < maxBid) {
+            appState.bidDraft += 1;
+            SoundEngine.click();
+            render();
+          }
+        };
+        if (confirmBidBtn) confirmBidBtn.onclick = () => {
+          SoundEngine.bidRaise(appState.bidDraft);
+          haptic(25);
+          sendPlayerAction('PLACE_BID', { amount: appState.bidDraft });
+        };
+        if (passBtn) passBtn.onclick = () => {
+          SoundEngine.pass();
+          haptic(15);
+          sendPlayerAction('PASS_BID');
+        };
+
+        // Botão de atalho para revelar própria pilha
+        const revealOwnBtn = document.getElementById('btn-reveal-own-top');
+        if (revealOwnBtn) revealOwnBtn.onclick = () => {
+          sendPlayerAction('REVEAL_DISC', { targetPlayerId: me.id });
+        };
+
+        // Clique direto nas pilhas da mesa para revelar
+        root.querySelectorAll('[data-reveal-target]').forEach(el => {
+          el.onclick = () => {
+            const targetId = el.getAttribute('data-reveal-target');
+            sendPlayerAction('REVEAL_DISC', { targetPlayerId: targetId });
+          };
+        });
+
+        // Penalidade (escolher disco a eliminar)
+        root.querySelectorAll('[data-penalty-idx]').forEach(btn => {
+          btn.onclick = () => {
+            const idx = Number(btn.getAttribute('data-penalty-idx'));
+            SoundEngine.penalty();
+            haptic(35);
+            sendPlayerAction('PENALTY_DISCARD', { poolIndex: idx });
+          };
+        });
+
+        // Escolher próximo jogador inicial após eliminação por própria caveira
+        root.querySelectorAll('[data-choose-starter]').forEach(btn => {
+          btn.onclick = () => {
+            SoundEngine.click();
+            sendPlayerAction('CHOOSE_NEXT_STARTER', { targetPlayerId: btn.getAttribute('data-choose-starter') });
+          };
+        });
+      }
+
+      function renderReactionsOverlay() {
+        const layer = document.getElementById('reactions-layer');
+        if (!layer) return;
+        layer.innerHTML = appState.reactions.map(rx => {
+          const seat = document.querySelector(`[data-seat-id="${rx.playerId}"]`);
+          let left = '50%';
+          let top = '55%';
+          if (seat) {
+            const rect = seat.getBoundingClientRect();
+            const layerRect = layer.getBoundingClientRect();
+            left = `${rect.left - layerRect.left + rect.width / 2}px`;
+            top = `${rect.top - layerRect.top + 16}px`;
+          }
+          return `
+            <div class="absolute -translate-x-1/2 text-2xl animate-reaction drop-shadow-lg"
+                 style="left: ${left}; top: ${top};">${rx.emoji}</div>
+          `;
+        }).join('');
+      }
+
+      // -------------------------------------------------------------------------
+      // TELA 4: FIM DE JOGO (PÓDIO ESTILIZADO)
+      // -------------------------------------------------------------------------
+      function renderGameOverScreen(root) {
+        const s = appState.viewState;
+        if (!s) return;
+        const winner = s.players.find(p => p.id === s.winnerId) || s.players[0];
+        const sorted = s.players.slice().sort((a, b) => {
+          if (a.id === winner.id) return -1;
+          if (b.id === winner.id) return 1;
+          if (a.eliminated !== b.eliminated) return a.eliminated ? 1 : -1;
+          if (b.points !== a.points) return b.points - a.points;
+          return b.totalDiscs - a.totalDiscs;
+        });
+
+        const reasonText = s.winReason === 'TWO_POINTS'
+          ? 'Conquistou 2 pontos virando o tapete dourado!'
+          : 'Venceu como o último sobrevivente da mesa!';
+
+        root.innerHTML = `
+          <div class="w-full h-[100dvh] flex flex-col safe-top safe-bottom px-4 py-4 overflow-y-auto custom-scroll">
+            <div class="my-auto max-w-md w-full mx-auto gold-panel rounded-3xl p-5 sm:p-6 flex flex-col gap-4 text-center">
+              <div class="space-y-2">
+                <div class="w-20 h-20 mx-auto disc-physical ring-4 ring-[#ffd97d]/70">
+                  ${svgDiscFlower(winner.tribe)}
+                </div>
+                <span class="inline-block px-3 py-1 rounded-full bg-[#e6b84c]/20 border border-[#ffd97d]/50 text-[11px] font-bold uppercase tracking-widest text-[#ffd97d]">
+                  Campeão da Cantina
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl font-black text-[#ffd97d]">${escapeHtml(winner.name)}</h2>
+                <p class="text-xs sm:text-sm text-[#e8cfa5]">${reasonText}</p>
+              </div>
+
+              <!-- Pódio / Classificação -->
+              <div class="space-y-2 text-left">
+                ${sorted.map((p, idx) => `
+                  <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-black/40 border ${idx === 0 ? 'border-[#ffd97d]' : 'border-[#e6b84c]/20'}">
+                    <span class="w-7 h-7 rounded-full ${idx === 0 ? 'bg-[#ffd97d] text-[#1c0904]' : 'bg-black/60 text-[#d8bc8f]'} font-display font-black text-xs flex items-center justify-center">
+                      ${idx + 1}º
+                    </span>
+                    <div class="w-9 h-9 shrink-0 disc-physical">${svgTribeEmblem(p.tribe)}</div>
+                    <div class="flex-1 min-w-0">
+                      <div class="font-bold text-sm text-[#fdf6e7] truncate">${escapeHtml(p.name)}</div>
+                      <div class="text-[11px] text-[#cbb089]">${p.eliminated ? 'Eliminado' : `${p.totalDiscs} disco${p.totalDiscs === 1 ? '' : 's'} restante${p.totalDiscs === 1 ? '' : 's'}`}</div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-[#e6b84c]/20 text-[#ffd97d] font-bold text-xs">${p.points} pt</span>
+                  </div>
+                `).join('')}
+              </div>
+
+              ${appState.isHost ? `
+                <div class="space-y-2 pt-1">
+                  <button id="btn-play-again" class="w-full min-h-[50px] rounded-2xl gold-btn font-display font-bold text-base tracking-wide">
+                    Jogar Novamente
+                  </button>
+                  <button id="btn-back-lobby" class="w-full min-h-[44px] rounded-xl wood-btn font-semibold text-xs">
+                    Voltar à Sala de Espera
+                  </button>
+                </div>
+              ` : `
+                <div class="py-3 rounded-xl bg-black/35 border border-[#e6b84c]/25 text-xs sm:text-sm text-[#f3dfb8]">
+                  Aguardando o anfitrião iniciar uma nova partida...
+                </div>
+                <button id="btn-gameover-leave" class="w-full min-h-[44px] rounded-xl wood-btn font-semibold text-xs">
+                  Sair da Sala
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+
+        if (appState.isHost) {
+          document.getElementById('btn-play-again').onclick = () => {
+            SoundEngine.click();
+            sendPlayerAction('RESTART_GAME');
+          };
+          document.getElementById('btn-back-lobby').onclick = () => {
+            SoundEngine.click();
+            sendPlayerAction('RETURN_TO_LOBBY');
+          };
+        } else {
+          const leaveBtn = document.getElementById('btn-gameover-leave');
+          if (leaveBtn) leaveBtn.onclick = openLeaveConfirmModal;
+        }
+      }
+
+      // =========================================================================
+      // 13. BOOTSTRAP INICIAL
+      // =========================================================================
+      document.addEventListener('pointerdown', () => SoundEngine.unlock(), { once: true });
+      render();
+    })();
+  </script>
+</body>
+</html>
